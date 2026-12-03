@@ -2044,6 +2044,46 @@
     .has-anim .anim-d4 { transition-delay: 240ms; }
     .has-anim .anim.settled { transition-delay: 0s !important; }
 
+    /* Single Focused 150 Sq. Yd. Featured Card */
+    .plan-single {
+      padding: clamp(28px, 3.8vw, 44px);
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px 36px;
+    }
+
+    .plan-single-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-single-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .plan-single {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .plan-single-info,
+      .plan-single-actions {
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
     /* Unified 6-Card Township Highlights Grid (Zero Duplication) */
     .highlights-grid {
       display: grid;

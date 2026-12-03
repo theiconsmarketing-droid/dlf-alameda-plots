@@ -293,9 +293,9 @@ export const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const BUDGET_OPTIONS = [
-  { label: '₹3.90 – 4.50 Cr', value: '₹3.90 to 4.50 Cr' },
-  { label: '₹4.50 – 6.00 Cr', value: '₹4.50 to 6.00 Cr' },
-  { label: '₹6.00 Cr+', value: '₹6.00 Cr+' },
+  { label: '₹3.90 – 4.25 Cr', value: '₹3.90 to 4.25 Cr' },
+  { label: '₹4.25 – 4.75 Cr', value: '₹4.25 to 4.75 Cr' },
+  { label: '₹4.75 Cr+', value: '₹4.75 Cr+' },
 ];
 
 export const DOWN_PAYMENT_OPTIONS = [

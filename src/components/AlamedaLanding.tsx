@@ -152,7 +152,6 @@ export default function AlamedaLanding() {
   const [fPhone, setFPhone] = useState('');
   const [fEmail, setFEmail] = useState('');
   const [fMode, setFMode] = useState('Cost Sheet & Price Breakup');
-  const [fPlot, setFPlot] = useState('150 Sq. Yd. Freehold Plot (₹3.90 Cr*)');
   const [fBudget, setFBudget] = useState(BUDGET_OPTIONS[0].value);
   const [fErrPhone, setFErrPhone] = useState('');
   const [fErrEmail, setFErrEmail] = useState('');
@@ -425,7 +424,7 @@ export default function AlamedaLanding() {
       sessionStorage.setItem(
         'alamedaLead',
         JSON.stringify({
-          topic: `${fMode} · ${fPlot}`,
+          topic: `${fMode} · 150 Sq. Yd. Freehold Plot`,
           name: fName.trim(),
           phone: phoneTrim,
           email: emailTrim,
@@ -787,17 +786,21 @@ export default function AlamedaLanding() {
           </div>
         </section>
 
-        {/* 7. Plot Sizes & One-Tap EMI */}
+        {/* 7. 150 Sq. Yd. Pricing & One-Tap EMI */}
         <section id="pricing" className="arch-sec soft">
           <div className="wrap">
-            <h2 className="indent-h2">Plot sizes and monthly loan estimate.</h2>
+            <h2 className="indent-h2">150 Sq. Yd. pricing and monthly loan estimate.</h2>
 
-            <div className="pricing-grid">
-              <article className="plan-col featured">
-                <span className="plan-tag">Featured Parcel</span>
+            <div className="plan-single">
+              <div className="plan-single-info">
+                <span className="plan-tag">Available Now · Sector 73</span>
                 <h3 className="plan-title">150 Sq. Yd. Freehold Plot</h3>
                 <div className="plan-price">₹ 3.90 Cr*</div>
-                <p className="plan-note">Clear title · Direct registry · Ready for construction</p>
+                <p className="plan-note" style={{ marginBottom: 0 }}>
+                  Clear HRERA title · Direct registry · Ready for Stilt + 4 construction
+                </p>
+              </div>
+              <div className="plan-single-actions">
                 <button
                   type="button"
                   className="btn btn-dark"
@@ -805,28 +808,18 @@ export default function AlamedaLanding() {
                     openLeadModal('150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
                   }
                 >
-                  Get Cost Sheet
+                  Get 150 Sq. Yd. Cost Sheet
                 </button>
-              </article>
-
-              <article className="plan-col">
-                <span className="plan-tag">Estate Inventory</span>
-                <h3 className="plan-title">250 to 687 Sq. Yd. Plots</h3>
-                <div className="plan-price">On Request</div>
-                <p className="plan-note">Park-facing and corner options along wider internal avenues</p>
                 <button
                   type="button"
                   className="btn btn-outline"
                   onClick={() =>
-                    openLeadModal(
-                      'Larger Estate Plots Inquiry',
-                      '250 to 687 Sq. Yd. Plots · Price On Request'
-                    )
+                    openLeadModal('Book 150 Sq. Yd. Site Visit', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
                   }
                 >
-                  Check Availability
+                  Book Site Visit
                 </button>
-              </article>
+              </div>
             </div>
 
             <div className="emi-box">
@@ -1010,7 +1003,7 @@ export default function AlamedaLanding() {
                 </p>
                 <ul className="inquire-points">
                   <li>Complete price breakup including stamp duty and registry</li>
-                  <li>Current 150 sq. yd., corner, and park-facing plot list</li>
+                  <li>Current 150 sq. yd. regular, corner, and park-facing plot list</li>
                   <li>Guided visit through completed avenues and available streets</li>
                 </ul>
               </div>
@@ -1071,23 +1064,6 @@ export default function AlamedaLanding() {
                     <option value="Cost Sheet & Price Breakup">Cost Sheet &amp; Price Breakup</option>
                     <option value="On-Site Walkthrough">On-Site Walkthrough</option>
                     <option value="Private Video Briefing">Private Video Briefing</option>
-                  </select>
-                </div>
-
-                <div className="field full">
-                  <label htmlFor="plotPref">Plot Size</label>
-                  <select
-                    id="plotPref"
-                    name="plotPref"
-                    value={fPlot}
-                    onChange={(e) => setFPlot(e.target.value)}
-                  >
-                    <option value="150 Sq. Yd. Freehold Plot (₹3.90 Cr*)">
-                      150 Sq. Yd. Freehold Plot (₹3.90 Cr*)
-                    </option>
-                    <option value="Larger Estate Plot (250 to 687 Sq. Yd.)">
-                      Larger Estate Plot (250 to 687 Sq. Yd.)
-                    </option>
                   </select>
                 </div>
 

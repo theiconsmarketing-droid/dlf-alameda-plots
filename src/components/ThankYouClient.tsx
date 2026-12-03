@@ -13,9 +13,9 @@ interface StoredLead {
 }
 
 const SIZE_OPTS = [
-  { label: '150 Sq. Yd.', val: '150 Sq. Yd. (₹3.90 Cr*)' },
-  { label: '250 to 500 Sq. Yd.', val: '250 to 500 Sq. Yd.' },
-  { label: 'Corner / Park Facing', val: 'Corner / Park Facing' },
+  { label: 'Standard 150 Sq. Yd.', val: 'Standard 150 Sq. Yd. (₹3.90 Cr*)' },
+  { label: 'Park-Facing 150 Sq. Yd.', val: 'Park-Facing 150 Sq. Yd.' },
+  { label: 'Corner 150 Sq. Yd.', val: 'Corner 150 Sq. Yd.' },
 ];
 
 const TIMELINE_OPTS = ['Within 30 Days', '1 to 3 Months', 'Just Exploring'];
@@ -155,7 +155,7 @@ export default function ThankYouClient() {
 
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
-              Preferred Plot Size
+              Preferred 150 Sq. Yd. Option
             </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
               {SIZE_OPTS.map((o) => (
