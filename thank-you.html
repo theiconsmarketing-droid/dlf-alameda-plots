@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thank You | DLF Alameda Plots, Sector 73 Gurugram</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M7 24L16 7l9 17h-3.6l-1.9-3.8h-7L10.6 24H7zm6.7-6.8h4.6L16 12.4l-2.3 4.8z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --panel: #FFFFFF;
+      --panel-soft: #F2EFE9;
+      --accent: #274C3B;
+      --accent-hover: #1E3D2F;
+      --accent-ink: #FAF9F6;
+      --accent-muted: #F2EFE9;
+      --wa: #1EBE5B;
+      --wa-hover: #18A84F;
+      --border: rgba(28, 27, 24, 0.12);
+      --border-strong: rgba(28, 27, 24, 0.24);
+      --text-primary: #1C1B18;
+      --text-secondary: #57534B;
+      --text-muted: #7C776D;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background: #F6F6F4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: min(580px, 100%);
+      padding: clamp(28px, 4.5vw, 44px);
+      border-radius: 0;
+      background: var(--panel);
+      border: 1px solid rgba(10, 10, 10, 0.18);
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .check-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 0;
+      background: #0A0A0A;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(30px, 4.4vw, 42px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 44ch;
+    }
+
+    .summary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 0;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Buyer Preferences */
+    .prefs-box {
+      width: 100%;
+      padding: 18px;
+      border-radius: 0;
+      background: #F6F6F4;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .prefs-title {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .pref-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pref-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .pref-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pref-pill {
+      padding: 8px 14px;
+      border-radius: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--panel);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pref-pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(30, 190, 91, 0.28);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--panel);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="assets/dlf-alameda-logo.png" alt="DLF Alameda">
+    <div class="check-circle" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h1 id="tyHeading">Thank you for your request.</h1>
+    <p class="sub">Share your quick preferences below so our advisor brings the exact matching DLF Alameda plot options on WhatsApp.</p>
+
+    <div class="summary" id="tySummary" style="display:none">
+      <strong id="tyTopic"></strong>
+      <span id="tyDetails"></span>
+    </div>
+
+    <div class="prefs-box">
+      <h2 class="prefs-title">Your Buyer Preferences</h2>
+
+      <div class="pref-group">
+        <span class="pref-lbl">Preferred Plot Size</span>
+        <div class="pref-pills" data-pref="size">
+          <button type="button" class="pref-pill" aria-pressed="true" data-val="150 Sq. Yd. (₹3.90 Cr*)">150 Sq. Yd.</button>
+          <button type="button" class="pref-pill" aria-pressed="false" data-val="250 to 500 Sq. Yd.">250 to 500 Sq. Yd.</button>
+          <button type="button" class="pref-pill" aria-pressed="false" data-val="Corner / Park Facing">Corner / Park Facing</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-lbl">Planning Timeline</span>
+        <div class="pref-pills" data-pref="timeline">
+          <button type="button" class="pref-pill" aria-pressed="true" data-val="Within 30 Days">Within 30 Days</button>
+          <button type="button" class="pref-pill" aria-pressed="false" data-val="1 to 3 Months">1 to 3 Months</button>
+          <button type="button" class="pref-pill" aria-pressed="false" data-val="Just Exploring">Just Exploring</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-lbl">Purpose</span>
+        <div class="pref-pills" data-pref="purpose">
+          <button type="button" class="pref-pill" aria-pressed="true" data-val="Build Family Home">Build Family Home</button>
+          <button type="button" class="pref-pill" aria-pressed="false" data-val="Long-Term Investment">Investment</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-wa" id="tyWaBtn" href="https://wa.me/919873644525" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9.5" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="12.5" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="0.8" fill="currentColor" stroke="none"/></svg>
+        <span>Send Preferences on WhatsApp</span>
+      </a>
+      <a class="btn btn-ghost" href="index.html">Back to DLF Alameda</a>
+    </div>
+    <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)"><a href="privacy-policy.html" style="color:var(--accent);font-weight:600">Privacy Policy</a></p>
+  </main>
+
+  <script>
+    (() => {
+      const WA_NUMBER = '919873644525';
+      let lead = { name: '', phone: '', topic: 'Request Cost Sheet', budget: '' };
+      const prefs = {
+        size: '150 Sq. Yd. (₹3.90 Cr*)',
+        timeline: 'Within 30 Days',
+        purpose: 'Build Family Home'
+      };
+
+      try {
+        const raw = sessionStorage.getItem('alamedaLead');
+        if (raw) {
+          lead = { ...lead, ...JSON.parse(raw) };
+          if (lead.name) {
+            document.getElementById('tyHeading').textContent = `Thank you, ${lead.name}.`;
+          }
+          if (lead.topic || lead.phone) {
+            document.getElementById('tySummary').style.display = 'flex';
+            document.getElementById('tyTopic').textContent = lead.topic || 'DLF Alameda Plot Inquiry';
+            document.getElementById('tyDetails').textContent = [lead.phone, lead.budget, lead.email].filter(Boolean).join(' · ');
+          }
+        }
+      } catch {}
+
+      function updateWaLink() {
+        const lines = [
+          `Hi, I just requested ${lead.topic || 'DLF Alameda details'}.`,
+          lead.name ? `Name: ${lead.name}` : '',
+          lead.phone ? `Phone: ${lead.phone}` : '',
+          lead.budget ? `Indicative Budget: ${lead.budget}` : '',
+          `Preferred Size: ${prefs.size}`,
+          `Timeline: ${prefs.timeline}`,
+          `Purpose: ${prefs.purpose}`
+        ].filter(Boolean).join('\n');
+        document.getElementById('tyWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`;
+      }
+
+      document.querySelectorAll('.pref-pills').forEach(group => {
+        const key = group.dataset.pref;
+        group.querySelectorAll('.pref-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('.pref-pill').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            prefs[key] = btn.dataset.val;
+            updateWaLink();
+          });
+        });
+      });
+
+      updateWaLink();
+    })();
+  </script>
+</body>
+</html>
