@@ -12,9 +12,9 @@
       --wa: #1EBE5B;
       --wa-hover: #18A84F;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
-      --font-sans: var(--font-poppins), 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: var(--font-poppins), 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
       --pad-x: clamp(20px, 3vw, 44px);
     }
 
