@@ -13,7 +13,6 @@ import {
   LANDMARKS,
   TENURE_OPTIONS,
   TOWNSHIP_HIGHLIGHTS,
-  TOWNSHIP_STATS,
   VS_DATA,
   WA_DEFAULT_TEXT,
   WA_NUMBER,
@@ -210,8 +209,7 @@ export default function AlamedaLanding() {
       '.statement-center > *',
       '.wide-still',
       '.indent-h2',
-      '.col-meta',
-      '.k-row',
+      '.highlight-card',
       '.amenity-strip-head',
       '.amenity-card',
       '.vs-tabs',
@@ -630,45 +628,24 @@ export default function AlamedaLanding() {
           <span className="wide-still-cap">Representative Visual · Main Entrance Boulevard, DLF Alameda</span>
         </div>
 
-        {/* 4. DLF Alameda Township Highlights & Amenities */}
+        {/* 4. DLF Alameda Township Highlights (Unified 6-Card Grid, Zero Duplication) & Amenities */}
         <section id="why" className="arch-sec">
           <div className="wrap">
             <h2 className="indent-h2">
               What makes <em>DLF Alameda</em> Gurugram&apos;s rarest plotted address.
             </h2>
 
-            <div className="grid-12">
-              <div className="col-meta">
-                <span
-                  className="statement-kicker"
-                  style={{ margin: 0, textTransform: 'none', letterSpacing: '0.01em', fontSize: '14px' }}
-                >
-                  Township Snapshot
-                </span>
-                <p>
-                  Everything a family checks before signing for freehold land inside DLF&apos;s flagship plotted community on SPR Road.
-                </p>
-                <div className="township-stats">
-                  {TOWNSHIP_STATS.map((s) => (
-                    <div className="t-stat" key={s.value}>
-                      <strong>{s.value}</strong>
-                      <span>{s.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="col-main">
-                <div className="k-list">
-                  {TOWNSHIP_HIGHLIGHTS.map((h) => (
-                    <div className="k-row" key={h.title}>
-                      <div className="k-row-title">{h.title}</div>
-                      <div className="k-row-desc">{h.desc}</div>
-                      <div className="k-row-tag">{h.tag}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="highlights-grid">
+              {TOWNSHIP_HIGHLIGHTS.map((h) => (
+                <article className="highlight-card" key={h.title}>
+                  <div className="highlight-card-top">
+                    <span className="highlight-metric">{h.metric}</span>
+                    <span className="k-row-tag">{h.tag}</span>
+                  </div>
+                  <h3 className="highlight-title">{h.title}</h3>
+                  <p className="highlight-desc">{h.desc}</p>
+                </article>
+              ))}
             </div>
 
             {/* 6 Photo Amenity Cards */}

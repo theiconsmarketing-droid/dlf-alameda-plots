@@ -3,12 +3,8 @@ export const CALL_TEL = '+919873644525';
 export const WA_DEFAULT_TEXT =
   'Hi, I am interested in 150 sq. yd. plots in DLF Alameda, Sector 73.';
 
-export interface TownshipStat {
-  value: string;
-  label: string;
-}
-
 export interface TownshipHighlight {
+  metric: string;
   title: string;
   desc: string;
   tag: string;
@@ -56,37 +52,41 @@ export interface VsContent {
   loseList: string[];
 }
 
-export const TOWNSHIP_STATS: TownshipStat[] = [
-  { value: '114 Acres', label: 'Gated plotted township' },
-  { value: 'Sector 73', label: '400m off SPR Road' },
-  { value: 'Low-Rise', label: 'Stilt + 4 family homes' },
-  { value: '24x7', label: 'Gated security & power' },
-];
-
 export const TOWNSHIP_HIGHLIGHTS: TownshipHighlight[] = [
   {
-    title: '114-Acre Settled Township',
-    desc: 'Wide tree-lined internal avenues, landscaped central parks, and quiet low-density blocks already lived in by families.',
+    metric: '114 Acres',
+    title: 'Settled Plotted Township',
+    desc: 'Wide tree-lined avenues, landscaped central parks, and quiet low-density blocks already lived in by families.',
     tag: 'Established',
   },
   {
-    title: 'Clear Freehold Title',
-    desc: 'HRERA-registered township with direct registry, verified conveyance deeds, and clear DLF no-dues records.',
+    metric: 'Freehold',
+    title: 'Clear HRERA Title',
+    desc: 'Direct sale-deed registry, verified conveyance deeds, and clear DLF no-dues records with bank loan approval.',
     tag: 'Verified',
   },
   {
-    title: 'Stilt + 4 Independent Living',
-    desc: 'Design a multi-floor family residence with private stilt parking, sunlit balconies, and full ownership of your land.',
+    metric: 'Stilt + 4',
+    title: 'Independent Family Living',
+    desc: 'Design a custom multi-floor home with private stilt parking, sunlit balconies, and full ownership of your land.',
     tag: 'Your Way',
   },
   {
-    title: 'Ready Infrastructure & Security',
-    desc: 'Underground utilities, 24x7 power backup, stormwater drainage, CCTV-monitored gated entry, and dedicated maintenance.',
+    metric: '24x7',
+    title: 'Infrastructure & Security',
+    desc: 'Underground utilities, power backup, stormwater drainage, CCTV-monitored gated entry, and dedicated maintenance.',
     tag: 'Active Now',
   },
   {
-    title: 'Prime SPR Road Growth Belt',
-    desc: '6-minute access to NH-48, DLF Corporate Greens next door, and proven long-term resale liquidity.',
+    metric: 'Sector 73',
+    title: 'Prime SPR Road Access',
+    desc: '400m off Southern Peripheral Road with 6-minute NH-48 access and DLF Corporate Greens right next door.',
+    tag: 'Connected',
+  },
+  {
+    metric: 'DLF Land',
+    title: 'Strong Resale Liquidity',
+    desc: 'Rare plotted supply in an established DLF address with proven end-user family demand and long-term value.',
     tag: 'High Demand',
   },
 ];
