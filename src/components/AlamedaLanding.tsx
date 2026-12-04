@@ -588,7 +588,35 @@ export default function AlamedaLanding() {
       </header>
 
       <main>
-        {/* 2. Centered Editorial Statement */}
+        {/* 2. Separate Section: Actual 150 Sq. Yd. Plot Photos (Immediately Below Hero) */}
+        <section id="actual-plots" className="arch-sec soft">
+          <div className="wrap">
+            <div className="gallery-head">
+              <h2>Actual 150 Sq. Yd. <em>plot views</em>.</h2>
+            </div>
+
+            <div className="actual-plots-grid">
+              {ACTUAL_PLOT_PHOTOS.map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  className="gallery-card actual-plot-card"
+                  onClick={() => setLightboxItem(item)}
+                >
+                  <div className="gallery-img-wrap">
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                  </div>
+                  <div className="gallery-meta">
+                    <span className="gallery-title">{item.title}</span>
+                    <span className="gallery-sub">{item.sub}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Centered Editorial Statement */}
         <section className="statement-sec">
           <div className="wrap">
             <div className="statement-center">
@@ -675,34 +703,6 @@ export default function AlamedaLanding() {
                   <h3 className="highlight-title">{h.title}</h3>
                   <p className="highlight-desc">{h.desc}</p>
                 </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Separate Section: Actual 150 Sq. Yd. Plot Photos */}
-        <section id="actual-plots" className="arch-sec soft">
-          <div className="wrap">
-            <div className="gallery-head">
-              <h2>Actual 150 Sq. Yd. <em>plot views</em>.</h2>
-            </div>
-
-            <div className="actual-plots-grid">
-              {ACTUAL_PLOT_PHOTOS.map((item) => (
-                <button
-                  key={item.src}
-                  type="button"
-                  className="gallery-card actual-plot-card"
-                  onClick={() => setLightboxItem(item)}
-                >
-                  <div className="gallery-img-wrap">
-                    <img src={item.src} alt={item.alt} loading="lazy" />
-                  </div>
-                  <div className="gallery-meta">
-                    <span className="gallery-title">{item.title}</span>
-                    <span className="gallery-sub">{item.sub}</span>
-                  </div>
-                </button>
               ))}
             </div>
           </div>
