@@ -588,36 +588,8 @@ export default function AlamedaLanding() {
       </header>
 
       <main>
-        {/* 2. Separate Section: Actual 150 Sq. Yd. Plot Photos (Immediately Below Hero) */}
-        <section id="actual-plots" className="arch-sec soft">
-          <div className="wrap">
-            <div className="gallery-head">
-              <h2>Actual 150 Sq. Yd. <em>plot views</em>.</h2>
-            </div>
-
-            <div className="actual-plots-grid">
-              {ACTUAL_PLOT_PHOTOS.map((item) => (
-                <button
-                  key={item.src}
-                  type="button"
-                  className="gallery-card actual-plot-card"
-                  onClick={() => setLightboxItem(item)}
-                >
-                  <div className="gallery-img-wrap">
-                    <img src={item.src} alt={item.alt} loading="lazy" />
-                  </div>
-                  <div className="gallery-meta">
-                    <span className="gallery-title">{item.title}</span>
-                    <span className="gallery-sub">{item.sub}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Centered Editorial Statement */}
-        <section className="statement-sec">
+        {/* 2. Unified Section Directly Below Hero: Ready-to-Build Statement + 2 Columns + Actual 150 Sq. Yd. Plot Views */}
+        <section id="actual-plots" className="statement-sec">
           <div className="wrap">
             <div className="statement-center">
               <p
@@ -637,6 +609,25 @@ export default function AlamedaLanding() {
                   <strong>Immediate registry, zero wait.</strong> Choose from select regular, corner, and park-facing 150 sq. yd. plots starting at ₹3.90 Cr*, with direct sale-deed execution and major bank plot loan support.
                 </p>
               </div>
+            </div>
+
+            <div className="actual-plots-grid" style={{ marginTop: 'clamp(36px, 5vw, 56px)' }}>
+              {ACTUAL_PLOT_PHOTOS.map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  className="gallery-card actual-plot-card"
+                  onClick={() => setLightboxItem(item)}
+                >
+                  <div className="gallery-img-wrap">
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                  </div>
+                  <div className="gallery-meta">
+                    <span className="gallery-title">{item.title}</span>
+                    <span className="gallery-sub">{item.sub}</span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
         </section>
