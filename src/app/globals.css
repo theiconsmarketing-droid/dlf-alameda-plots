@@ -2071,12 +2071,28 @@
     }
 
     .video-stage-shell {
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1120px;
+      margin: 0 auto 36px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(250, 249, 246, 0.20);
       background: #121110;
+    }
+
+    .video-stage-shell.light {
+      max-width: 100%;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      box-shadow: 0 14px 36px rgba(28, 27, 24, 0.06);
+    }
+
+    .video-stage-shell.light .video-stage-bar {
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+
+    .video-stage-shell.light .video-stages {
+      color: var(--ink);
     }
 
     .build-video {

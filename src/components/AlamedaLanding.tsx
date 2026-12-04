@@ -622,12 +622,48 @@ export default function AlamedaLanding() {
           <span className="wide-still-cap">Representative Visual · Main Entrance Boulevard, DLF Alameda</span>
         </div>
 
-        {/* 4. DLF Alameda Township Highlights (Unified 6-Card Grid, Zero Duplication) & Amenities */}
+        {/* 4. DLF Alameda Highlights: Headline -> Construction Timelapse Video -> 6 Highlight Points -> Amenities */}
         <section id="why" className="arch-sec">
           <div className="wrap">
             <h2 className="indent-h2">
               What makes <em>DLF Alameda</em> Gurugram&apos;s rarest plotted address.
             </h2>
+
+            <div id="build-vision" className="video-stage-shell light">
+              <video
+                className="build-video"
+                src="/assets/plot-construction.mp4"
+                poster="/assets/plot-construction-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+              />
+              <div className="video-stage-bar">
+                <div className="video-stages">
+                  <span>Ready Plot</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Foundation</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Structure</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Facade</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Finished Home</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-dark"
+                  onClick={() =>
+                    openLeadModal('150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
+                  }
+                >
+                  Request 150 Sq. Yd. Cost Sheet
+                </button>
+              </div>
+            </div>
 
             <div className="highlights-grid">
               {TOWNSHIP_HIGHLIGHTS.map((h) => (
@@ -698,60 +734,7 @@ export default function AlamedaLanding() {
           </div>
         </section>
 
-        {/* 6. Separate Section: Construction Vision Video */}
-        <section id="build-vision" className="dark-band">
-          <div className="wrap">
-            <div className="video-section-head">
-              <p className="statement-kicker" style={{ color: 'rgba(250, 249, 246, 0.65)', textTransform: 'none', letterSpacing: '0.02em', fontSize: '14px', marginBottom: '12px' }}>
-                Construction Vision · 150 Sq. Yd. Plot
-              </p>
-              <h2 className="indent-h2" style={{ marginBottom: '14px' }}>
-                See what you can <em>build</em> on this exact plot.
-              </h2>
-              <p className="video-section-sub">
-                Illustrative timelapse showing how a modern luxury residence rises on this 150 sq. yd. parcel, from bare land and foundation to a finished family home.
-              </p>
-            </div>
-
-            <div className="video-stage-shell">
-              <video
-                className="build-video"
-                src="/assets/plot-construction.mp4"
-                poster="/assets/plot-construction-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-                preload="metadata"
-              />
-              <div className="video-stage-bar">
-                <div className="video-stages">
-                  <span>Ready Plot</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Foundation</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Structure</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Facade</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Finished Home</span>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-light"
-                  onClick={() =>
-                    openLeadModal('150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
-                  }
-                >
-                  Request 150 Sq. Yd. Cost Sheet
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Staggered 2-Column Editorial Township Gallery */}
+        {/* 6. Staggered 2-Column Editorial Township Gallery */}
         <section id="gallery" className="arch-sec">
           <div className="wrap">
             <div className="gallery-head">
