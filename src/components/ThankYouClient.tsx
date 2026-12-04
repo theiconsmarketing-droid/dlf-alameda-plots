@@ -12,12 +12,6 @@ interface StoredLead {
   budget?: string;
 }
 
-const SIZE_OPTS = [
-  { label: 'Standard 150 Sq. Yd.', val: 'Standard 150 Sq. Yd. (₹3.90 Cr*)' },
-  { label: 'Park-Facing 150 Sq. Yd.', val: 'Park-Facing 150 Sq. Yd.' },
-  { label: 'Corner 150 Sq. Yd.', val: 'Corner 150 Sq. Yd.' },
-];
-
 const TIMELINE_OPTS = ['Within 30 Days', '1 to 3 Months', 'Just Exploring'];
 const PURPOSE_OPTS = [
   { label: 'Build Family Home', val: 'Build Family Home' },
@@ -26,7 +20,6 @@ const PURPOSE_OPTS = [
 
 export default function ThankYouClient() {
   const [lead, setLead] = useState<StoredLead>({ topic: 'Request Cost Sheet' });
-  const [size, setSize] = useState(SIZE_OPTS[0].val);
   const [timeline, setTimeline] = useState(TIMELINE_OPTS[0]);
   const [purpose, setPurpose] = useState(PURPOSE_OPTS[0].val);
 
@@ -44,7 +37,6 @@ export default function ThankYouClient() {
     lead.name ? `Name: ${lead.name}` : '',
     lead.phone ? `Phone: ${lead.phone}` : '',
     lead.budget ? `Indicative Budget: ${lead.budget}` : '',
-    `Preferred Size: ${size}`,
     `Timeline: ${timeline}`,
     `Purpose: ${purpose}`,
   ]
@@ -152,25 +144,6 @@ export default function ThankYouClient() {
           <h2 style={{ margin: 0, fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '17px' }}>
             Your Buyer Preferences
           </h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
-              Preferred 150 Sq. Yd. Option
-            </span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
-              {SIZE_OPTS.map((o) => (
-                <button
-                  key={o.val}
-                  type="button"
-                  className="budget-pill"
-                  aria-pressed={size === o.val}
-                  onClick={() => setSize(o.val)}
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
