@@ -577,7 +577,7 @@ export default function AlamedaLanding() {
             </p>
             <div className="hero-specs">
               <div className="hero-spec-cell">
-                <span>Starting Price</span>
+                <span>At Just</span>
                 <strong>₹ 3.90 Cr*</strong>
               </div>
               <div className="hero-spec-cell">
