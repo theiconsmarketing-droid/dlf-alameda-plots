@@ -658,28 +658,38 @@ export default function AlamedaLanding() {
             </h2>
 
             <div id="build-vision" className="video-stage-shell light">
-              <video
-                className="build-video"
-                src="/assets/plot-construction.mp4"
-                poster="/assets/plot-construction-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-                preload="metadata"
-              />
+              <div className="video-media-wrap">
+                <video
+                  className="build-video"
+                  src="/assets/plot-construction.mp4"
+                  poster="/assets/plot-construction-poster.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                />
+                <span className="video-impression-badge">
+                  Artist&apos;s Impression · Indicative Concept Only
+                </span>
+              </div>
               <div className="video-stage-bar">
-                <div className="video-stages">
-                  <span>Ready Plot</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Foundation</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Structure</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Facade</span>
-                  <span aria-hidden="true">→</span>
-                  <span>Finished Home</span>
+                <div>
+                  <div className="video-stages">
+                    <span>Ready Plot</span>
+                    <span aria-hidden="true">→</span>
+                    <span>Foundation</span>
+                    <span aria-hidden="true">→</span>
+                    <span>Structure</span>
+                    <span aria-hidden="true">→</span>
+                    <span>Facade</span>
+                    <span aria-hidden="true">→</span>
+                    <span>Finished Home</span>
+                  </div>
+                  <p className="video-disclaimer-note">
+                    Artist&apos;s impression for conceptual reference only; not an actual construction render. Buyers build according to approved plans and local bylaws.
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -1107,7 +1117,7 @@ export default function AlamedaLanding() {
             ).
           </div>
           <p className="footer-disc">
-            Indicative pricing, down payment tiers, and EMI estimates are for planning reference only and remain subject to plot orientation, live resale availability, and statutory charges. Architectural visuals shown on this page are representative depictions for illustration; buyers are advised to inspect the physical plot and title documents in Sector 73 during a guided walkthrough.
+            Indicative pricing, down payment tiers, and EMI estimates are for planning reference only and remain subject to plot orientation, live resale availability, and statutory charges. Architectural visuals and the construction timelapse video shown on this page are artist&apos;s impressions for illustration only and are not actual developer renders; buyers are advised to inspect the physical plot and title documents in Sector 73 during a guided walkthrough.
           </p>
           <div className="footer-links">
             <button type="button" className="policy-trigger" onClick={() => setPolicyOpen(true)}>

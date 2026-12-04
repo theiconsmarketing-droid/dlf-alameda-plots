@@ -2095,6 +2095,35 @@
       color: var(--ink);
     }
 
+    .video-media-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .video-impression-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(26, 25, 23, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FAF9F6;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .video-disclaimer-note {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
     .build-video {
       display: block;
       width: 100%;
