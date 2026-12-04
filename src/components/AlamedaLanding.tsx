@@ -182,6 +182,28 @@ export default function AlamedaLanding() {
     };
   }, []);
 
+  // Prevent right-click save & drag-save on images and video
+  useEffect(() => {
+    const isProtectedMedia = (target: EventTarget | null): boolean => {
+      if (!(target instanceof Element)) return false;
+      return Boolean(
+        target.closest('img, video, .gallery-img-wrap, .amenity-img, .wide-still, .video-media-wrap, .lightbox-panel')
+      );
+    };
+    const blockContext = (e: MouseEvent) => {
+      if (isProtectedMedia(e.target)) e.preventDefault();
+    };
+    const blockDrag = (e: DragEvent) => {
+      if (isProtectedMedia(e.target)) e.preventDefault();
+    };
+    document.addEventListener('contextmenu', blockContext);
+    document.addEventListener('dragstart', blockDrag);
+    return () => {
+      document.removeEventListener('contextmenu', blockContext);
+      document.removeEventListener('dragstart', blockDrag);
+    };
+  }, []);
+
   // Escape key handler for modals/drawer/lightbox
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -674,7 +696,11 @@ export default function AlamedaLanding() {
                   loop
                   playsInline
                   controls
+                  controlsList="nodownload noplaybackrate"
+                  disablePictureInPicture
+                  disableRemotePlayback
                   preload="metadata"
+                  onContextMenu={(e) => e.preventDefault()}
                 />
                 <span className="video-impression-badge">
                   Artist&apos;s Impression · Indicative Concept Only
