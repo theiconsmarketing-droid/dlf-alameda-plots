@@ -573,7 +573,7 @@ export default function AlamedaLanding() {
           </div>
           <div className="hero-right">
             <p className="hero-desc">
-              Ready-to-build 150 sq. yd. freehold plots starting at ₹3.90 Cr* inside DLF&apos;s settled 114-acre gated township. Inspect your exact plot and street before you decide.
+              Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* inside DLF&apos;s settled 114-acre gated township. Inspect your exact plot and street before you decide.
             </p>
             <div className="hero-specs">
               <div className="hero-spec-cell">
@@ -628,7 +628,7 @@ export default function AlamedaLanding() {
                   <strong>Walk your exact plot first.</strong> Every 150 sq. yd. plot in DLF Alameda comes with clear demarcation, wide tree-lined avenues, underground utilities, landscaped parks, and gated security active today.
                 </p>
                 <p className="statement-col">
-                  <strong>Immediate registry, zero wait.</strong> Choose from select regular, corner, and park-facing 150 sq. yd. plots starting at ₹3.90 Cr*, with direct sale-deed execution and major bank plot loan support.
+                  <strong>Immediate registry, zero wait.</strong> Choose from select regular, corner, and park-facing 150 sq. yd. plots at just ₹3.90 Cr*, with direct sale-deed execution and major bank plot loan support.
                 </p>
               </div>
             </div>
@@ -817,7 +817,7 @@ export default function AlamedaLanding() {
               <div className="plan-single-info">
                 <span className="plan-tag">Available Now · Sector 73</span>
                 <h3 className="plan-title">150 Sq. Yd. Freehold Plot</h3>
-                <div className="plan-price">₹ 3.90 Cr*</div>
+                <div className="plan-price">At just ₹ 3.90 Cr*</div>
                 <p className="plan-note" style={{ marginBottom: 0 }}>
                   Clear HRERA title · Direct registry · Ready for immediate possession
                 </p>
@@ -1139,7 +1139,7 @@ export default function AlamedaLanding() {
           </div>
           <div className="footer-meta">
             <img className="footer-logo" src="/assets/dlf-alameda-logo.png" alt="DLF Alameda" />
-            <span>Freehold Plotted Colony · 150 Sq. Yd. Starting ₹3.90 Cr*</span>
+            <span>Freehold Plotted Colony · 150 Sq. Yd. At Just ₹3.90 Cr*</span>
           </div>
           <div className="footer-rera">
             <strong>Channel Partner Disclaimer &amp; RERA Disclosure:</strong> This website is operated by an independent real estate advisory and authorized marketing partner for information, price discovery, and site visit coordination in DLF Alameda, Sector 73, Gurugram. It is <strong>not</strong> the official website of DLF Limited. Project HRERA Reference Numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (verifiable at{' '}
