@@ -115,6 +115,37 @@ export const AMENITIES: AmenityItem[] = [
   },
 ];
 
+export const ACTUAL_PLOT_PHOTOS: GalleryItem[] = [
+  {
+    src: '/assets/plot-actual-01.jpg',
+    title: 'Front Plot & Boundary View',
+    sub: 'Cleanly demarcated 150 sq. yd. frontage with paved footpath',
+    desc: 'Cleaned on-site view of the 150 sq. yd. plot showing the paved road, grey interlock footpath, boundary wall, and surrounding residences.',
+    alt: 'Cleaned front view of actual 150 sq. yd. plot in Sector 73',
+  },
+  {
+    src: '/assets/plot-actual-02.jpg',
+    title: 'Wide Street & Corner Approach',
+    sub: 'Paved internal road, streetlights, and settled neighborhood',
+    desc: 'Cleaned diagonal street view highlighting the wide asphalt road, yellow-and-black curb, street lighting, and neighboring homes.',
+    alt: 'Cleaned diagonal street view of actual 150 sq. yd. plot',
+  },
+  {
+    src: '/assets/plot-actual-03.jpg',
+    title: 'Direct Plot Frontage',
+    sub: 'Level ready-to-build ground with clear boundary wall',
+    desc: 'Cleaned straight-on view of the leveled plot ground, freshly finished boundary wall, and paved footpath frontage.',
+    alt: 'Cleaned straight-on frontage view of actual 150 sq. yd. plot',
+  },
+  {
+    src: '/assets/plot-actual-04.jpg',
+    title: 'Wide Road & Plot Span',
+    sub: 'Full front span with open street access and utilities',
+    desc: 'Cleaned wide view showing the full front span of the plot, paved interlock footpath, and established surrounding neighborhood.',
+    alt: 'Cleaned wide span view of actual 150 sq. yd. plot',
+  },
+];
+
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     src: '/assets/gallery-01.jpg',
