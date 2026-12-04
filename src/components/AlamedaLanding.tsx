@@ -611,7 +611,22 @@ export default function AlamedaLanding() {
               </div>
             </div>
 
-            <div className="actual-plots-grid" style={{ marginTop: 'clamp(36px, 5vw, 56px)' }}>
+            <p
+              style={{
+                textAlign: 'center',
+                margin: 'clamp(36px, 5vw, 56px) 0 18px',
+                fontFamily: 'var(--font-sans)',
+                fontSize: '13.5px',
+                fontWeight: 600,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                color: 'var(--accent)',
+              }}
+            >
+              Actual Site Images
+            </p>
+
+            <div className="actual-plots-grid">
               {ACTUAL_PLOT_PHOTOS.map((item) => (
                 <button
                   key={item.src}
