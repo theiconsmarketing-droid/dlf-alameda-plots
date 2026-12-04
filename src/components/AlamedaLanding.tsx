@@ -13,11 +13,9 @@ import {
   LANDMARKS,
   TENURE_OPTIONS,
   TOWNSHIP_HIGHLIGHTS,
-  VS_DATA,
   WA_DEFAULT_TEXT,
   WA_NUMBER,
   type GalleryItem,
-  type VsKey,
 } from '@/data/alameda';
 
 declare global {
@@ -101,10 +99,6 @@ export default function AlamedaLanding() {
 
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-  // Comparison tabs
-  const [vsTab, setVsTab] = useState<VsKey>('price');
-  const vsContent = VS_DATA[vsTab];
 
   // EMI state (min ₹1.50 Cr down payment)
   const [downInr, setDownInr] = useState<number>(15000000);
@@ -211,8 +205,6 @@ export default function AlamedaLanding() {
       '.highlight-card',
       '.amenity-strip-head',
       '.amenity-card',
-      '.vs-tabs',
-      '.vs-col',
       '.gallery-head',
       '.gallery-card',
       '.plan-col',
@@ -556,7 +548,7 @@ export default function AlamedaLanding() {
           </div>
           <div className="hero-right">
             <p className="hero-desc">
-              Own your own piece of DLF land inside a settled 114-acre gated township. Walk the street first, then build your home your way.
+              Ready-to-build 150 sq. yd. freehold plots starting at ₹3.90 Cr* inside DLF&apos;s settled 114-acre gated township. Inspect your exact plot and street before you decide.
             </p>
             <div className="hero-specs">
               <div className="hero-spec-cell">
@@ -601,17 +593,17 @@ export default function AlamedaLanding() {
                 className="statement-kicker"
                 style={{ textTransform: 'none', letterSpacing: '0.02em', fontSize: '14px' }}
               >
-                Freehold Plotted Township in Sector 73
+                150 Sq. Yd. Freehold Plots in Sector 73
               </p>
               <h2 className="statement-h2">
-                Quiet avenues, clear title, and land that stays in your <em>family</em>.
+                Ready-to-build 150 sq. yd. <em>plots</em> inside Gurugram&apos;s finest DLF township.
               </h2>
               <div className="statement-cols">
                 <p className="statement-col">
-                  <strong>Built for independent living.</strong> DLF Alameda spans 114 acres directly off Southern Peripheral Road with completed tree-lined avenues, underground utilities, parks, and gated security active today.
+                  <strong>Walk your exact plot first.</strong> Every 150 sq. yd. plot in DLF Alameda comes with clear demarcation, wide tree-lined avenues, underground utilities, landscaped parks, and gated security active today.
                 </p>
                 <p className="statement-col">
-                  <strong>Zero construction wait.</strong> Instead of paying ₹4.50 Cr+ for an under-construction high-rise apartment, step onto a ready 150 sq. yd. freehold parcel and complete registry immediately.
+                  <strong>Immediate registry, zero wait.</strong> Choose from select regular, corner, and park-facing 150 sq. yd. plots starting at ₹3.90 Cr*, with direct sale-deed execution and major bank plot loan support.
                 </p>
               </div>
             </div>
@@ -653,7 +645,7 @@ export default function AlamedaLanding() {
                 <h3>
                   Township clubhouse &amp; everyday <em>amenities</em>
                 </h3>
-                <p>Independent land ownership without giving up gated club living.</p>
+                <p>Own a 150 sq. yd. independent plot with full access to gated township club living.</p>
               </div>
               <div className="amenity-grid">
                 {AMENITIES.map((a) => (
@@ -672,90 +664,7 @@ export default function AlamedaLanding() {
           </div>
         </section>
 
-        {/* 5. Dark Inversion Band: Plot vs High-Rise */}
-        <section className="dark-band">
-          <div className="wrap">
-            <h2 className="indent-h2">Own DLF land for less than a new SPR apartment.</h2>
-
-            <div className="vs-tabs" role="tablist" aria-label="Compare plot and apartment">
-              {(
-                [
-                  { key: 'price', label: 'Price & Savings' },
-                  { key: 'freedom', label: 'Space & Privacy' },
-                  { key: 'time', label: 'Time to Move' },
-                ] as const
-              ).map((t) => (
-                <button
-                  key={t.key}
-                  type="button"
-                  className="vs-tab"
-                  role="tab"
-                  aria-selected={vsTab === t.key}
-                  onClick={() => setVsTab(t.key)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="vs-grid">
-              <article className="vs-col winner">
-                <div>
-                  <div className="vs-top">
-                    <span className="vs-label">DLF Alameda 150 Sq. Yd. Plot</span>
-                    <span className="vs-tag">{vsContent.winTag}</span>
-                  </div>
-                  <div className="vs-big">{vsContent.winBig}</div>
-                  <p className="vs-sub">{vsContent.winSub}</p>
-                  <div className="vs-bar" aria-hidden="true">
-                    <div className="vs-bar-fill" style={{ width: vsContent.winBar }} />
-                  </div>
-                </div>
-                <ul className="vs-points">
-                  {vsContent.winList.map((item) => (
-                    <li key={item}>
-                      <span>+</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div>
-                  <button
-                    type="button"
-                    className="btn btn-light"
-                    onClick={() => openLeadModal('Get ₹3.90 Cr* Cost Sheet')}
-                  >
-                    Get ₹3.90 Cr* Cost Sheet
-                  </button>
-                </div>
-              </article>
-
-              <article className="vs-col loser">
-                <div>
-                  <div className="vs-top">
-                    <span className="vs-label">Typical SPR 4 BHK High-Rise</span>
-                    <span className="vs-tag">{vsContent.loseTag}</span>
-                  </div>
-                  <div className="vs-big">{vsContent.loseBig}</div>
-                  <p className="vs-sub">{vsContent.loseSub}</p>
-                  <div className="vs-bar" aria-hidden="true">
-                    <div className="vs-bar-fill" style={{ width: vsContent.loseBar }} />
-                  </div>
-                </div>
-                <ul className="vs-points">
-                  {vsContent.loseList.map((item) => (
-                    <li key={item}>
-                      <span>×</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Staggered 2-Column Editorial Gallery */}
+        {/* 5. Staggered 2-Column Editorial Gallery */}
         <section id="gallery" className="arch-sec">
           <div className="wrap">
             <div className="gallery-head">
@@ -797,7 +706,7 @@ export default function AlamedaLanding() {
                 <h3 className="plan-title">150 Sq. Yd. Freehold Plot</h3>
                 <div className="plan-price">₹ 3.90 Cr*</div>
                 <p className="plan-note" style={{ marginBottom: 0 }}>
-                  Clear HRERA title · Direct registry · Ready for Stilt + 4 construction
+                  Clear HRERA title · Direct registry · Ready for immediate possession
                 </p>
               </div>
               <div className="plan-single-actions">

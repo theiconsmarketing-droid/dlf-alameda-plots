@@ -37,39 +37,24 @@ export interface FaqItem {
   a: string;
 }
 
-export type VsKey = 'price' | 'freedom' | 'time';
-
-export interface VsContent {
-  winTag: string;
-  winBig: string;
-  winSub: string;
-  winBar: string;
-  winList: string[];
-  loseTag: string;
-  loseBig: string;
-  loseSub: string;
-  loseBar: string;
-  loseList: string[];
-}
-
 export const TOWNSHIP_HIGHLIGHTS: TownshipHighlight[] = [
   {
-    metric: '114 Acres',
-    title: 'Settled Plotted Township',
-    desc: 'Wide tree-lined avenues, landscaped central parks, and quiet low-density blocks already lived in by families.',
-    tag: 'Established',
+    metric: '150 Sq. Yd.',
+    title: 'Ready-to-Build Plots',
+    desc: 'Demarcated freehold residential plots in quiet low-density blocks with regular, corner, and park-facing options.',
+    tag: 'Ready Now',
   },
   {
     metric: 'Freehold',
-    title: 'Clear HRERA Title',
-    desc: 'Direct sale-deed registry, verified conveyance deeds, and clear DLF no-dues records with bank loan approval.',
+    title: 'Clear HRERA Plot Title',
+    desc: 'Direct sale-deed registry, verified conveyance deeds, and clear DLF no-dues records with bank plot loan approval.',
     tag: 'Verified',
   },
   {
-    metric: 'Stilt + 4',
-    title: 'Independent Family Living',
-    desc: 'Design a custom multi-floor home with private stilt parking, sunlit balconies, and full ownership of your land.',
-    tag: 'Your Way',
+    metric: '114 Acres',
+    title: 'Settled DLF Township',
+    desc: 'Wide tree-lined internal avenues, landscaped central parks, and finished neighborhoods already lived in by families.',
+    tag: 'Established',
   },
   {
     metric: '24x7',
@@ -84,9 +69,9 @@ export const TOWNSHIP_HIGHLIGHTS: TownshipHighlight[] = [
     tag: 'Connected',
   },
   {
-    metric: 'DLF Land',
-    title: 'Strong Resale Liquidity',
-    desc: 'Rare plotted supply in an established DLF address with proven end-user family demand and long-term value.',
+    metric: 'DLF Plots',
+    title: 'Strong Resale Demand',
+    desc: 'Scarce 150 sq. yd. plotted supply inside a flagship DLF township with strong end-user demand and liquidity.',
     tag: 'High Demand',
   },
 ];
@@ -129,69 +114,6 @@ export const AMENITIES: AmenityItem[] = [
     alt: 'Daily community shopping and cafes',
   },
 ];
-
-export const VS_DATA: Record<VsKey, VsContent> = {
-  price: {
-    winTag: 'Save ₹60L to ₹1.9 Cr',
-    winBig: '₹ 3.90 Cr*',
-    winSub: 'Direct freehold land ownership inside a settled 114-acre DLF township.',
-    winBar: '68%',
-    winList: [
-      '100% own land plus full independent home rights',
-      'Ready for immediate registry today',
-      'Build a family villa or independent floors at your pace',
-    ],
-    loseTag: 'Higher Ticket',
-    loseBig: '₹ 4.50 to 5.80 Cr',
-    loseSub: 'High-density tower living with multi-year handover timelines.',
-    loseBar: '96%',
-    loseList: [
-      'Shared walls, crowded lifts, no actual land title',
-      '3 to 5 years of under-construction waiting',
-      'Fixed builder layout you cannot expand or customize',
-    ],
-  },
-  freedom: {
-    winTag: 'Complete Privacy',
-    winBig: 'Your Own Address',
-    winSub: 'Design every room, balcony, sunlight angle, and private stilt parking bay.',
-    winBar: '94%',
-    winList: [
-      'Independent multi-floor home with zero upstairs neighbors',
-      'Private stilt parking for your family and guests',
-      'Option to keep floors for family or earn rental income',
-    ],
-    loseTag: 'Fixed Plan',
-    loseBig: 'One Shared Floorplate',
-    loseSub: 'Standardized tower apartment sharing walls, corridors, and elevators.',
-    loseBar: '42%',
-    loseList: [
-      'Cannot change structural layout or expand later',
-      'Shared basement parking and crowded peak-hour lifts',
-      'High monthly tower maintenance charges forever',
-    ],
-  },
-  time: {
-    winTag: 'Zero Delivery Risk',
-    winBig: 'Ready Today',
-    winSub: 'Walk the actual road, inspect the plot, and complete registry right away.',
-    winBar: '100%',
-    winList: [
-      'Completed internal roads, power, parks, and security',
-      'Immediate registered sale deed with clear title',
-      'Start building whenever your family is ready',
-    ],
-    loseTag: 'Long Wait',
-    loseBig: '3 to 5 Years',
-    loseSub: 'Pay installments today while waiting years for tower handover.',
-    loseBar: '28%',
-    loseList: [
-      'Construction delays push possession dates out',
-      'Cannot walk your actual flat before buying',
-      'Money stays locked during multi-year build cycles',
-    ],
-  },
-};
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
@@ -283,8 +205,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: 'Yes. Major Indian private and public sector banks offer both plot-purchase and plot-plus-construction loans here, typically up to 75% to 80% of registered agreement value based on eligibility.',
   },
   {
-    q: 'Can I build Stilt + 4 independent floors on a 150 sq. yd. plot?',
-    a: 'DLF Alameda is a low-rise plotted township where families build multi-floor independent homes with private stilt parking, subject to prevailing Haryana building bylaws and DTCP approvals. Many buyers live on one or two floors and hold or rent the remaining floors.',
+    q: 'Are corner and park-facing 150 sq. yd. plots available?',
+    a: 'Yes. Select regular, corner, and park-facing 150 sq. yd. plots are available across settled blocks in Sector 73. Request the live block-wise availability list before your site visit to compare exact plot orientations and pricing.',
   },
   {
     q: 'Do plot owners get access to the clubhouse and township amenities?',
