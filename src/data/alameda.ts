@@ -41,37 +41,37 @@ export const TOWNSHIP_HIGHLIGHTS: TownshipHighlight[] = [
   {
     metric: '150 Sq. Yd.',
     title: 'Ready-to-Build Plots',
-    desc: 'Demarcated freehold residential plots in quiet low-density blocks with regular, corner, and park-facing options.',
+    desc: 'Freehold plots in quiet blocks; regular, corner & park-facing.',
     tag: 'Ready Now',
   },
   {
     metric: 'Freehold',
     title: 'Clear HRERA Plot Title',
-    desc: 'Direct sale-deed registry, verified conveyance deeds, and clear DLF no-dues records with bank plot loan approval.',
+    desc: 'Direct sale-deed registry, verified conveyance & bank plot loans.',
     tag: 'Verified',
   },
   {
     metric: '114 Acres',
     title: 'Settled DLF Township',
-    desc: 'Wide tree-lined internal avenues, landscaped central parks, and finished neighborhoods already lived in by families.',
+    desc: 'Tree-lined avenues, central parks & lived-in neighborhoods.',
     tag: 'Established',
   },
   {
     metric: '24x7',
     title: 'Infrastructure & Security',
-    desc: 'Underground utilities, power backup, stormwater drainage, CCTV-monitored gated entry, and dedicated maintenance.',
+    desc: 'Underground utilities, power backup, CCTV entry & maintenance.',
     tag: 'Active Now',
   },
   {
     metric: 'Sector 73',
     title: 'Prime SPR Road Access',
-    desc: '400m off Southern Peripheral Road with 6-minute NH-48 access and DLF Corporate Greens right next door.',
+    desc: '400m off SPR, 6 mins to NH-48, next to DLF Corporate Greens.',
     tag: 'Connected',
   },
   {
     metric: 'DLF Plots',
     title: 'Strong Resale Demand',
-    desc: 'Scarce 150 sq. yd. plotted supply inside a flagship DLF township with strong end-user demand and liquidity.',
+    desc: 'Scarce 150 sq. yd. supply in a flagship township with high liquidity.',
     tag: 'High Demand',
   },
 ];

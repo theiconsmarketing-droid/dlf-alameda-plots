@@ -677,29 +677,6 @@ export default function AlamedaLanding() {
                 </article>
               ))}
             </div>
-
-            {/* 6 Photo Amenity Cards */}
-            <div className="amenity-strip" aria-label="Township clubhouse and everyday amenities">
-              <div className="amenity-strip-head">
-                <h3>
-                  Township clubhouse &amp; everyday <em>amenities</em>
-                </h3>
-                <p>Own a 150 sq. yd. independent plot with full access to gated township club living.</p>
-              </div>
-              <div className="amenity-grid">
-                {AMENITIES.map((a) => (
-                  <article className="amenity-card" key={a.title}>
-                    <div className="amenity-img">
-                      <img src={a.img} alt={a.alt} loading="lazy" />
-                    </div>
-                    <div className="amenity-cap">
-                      <strong>{a.title}</strong>
-                      <span>{a.sub}</span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
@@ -708,9 +685,6 @@ export default function AlamedaLanding() {
           <div className="wrap">
             <div className="gallery-head">
               <h2>Actual 150 Sq. Yd. <em>plot views</em>.</h2>
-              <p>
-                Cleaned on-site photographs showing the real paved street, footpath pavers, boundary frontage, and surrounding neighborhood. Tap any photo to inspect full screen.
-              </p>
             </div>
 
             <div className="actual-plots-grid">
@@ -730,6 +704,33 @@ export default function AlamedaLanding() {
                   </div>
                 </button>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Township Clubhouse & Everyday Amenities */}
+        <section id="amenities" className="arch-sec">
+          <div className="wrap">
+            <div className="amenity-strip" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }} aria-label="Township clubhouse and everyday amenities">
+              <div className="amenity-strip-head">
+                <h3>
+                  Township clubhouse &amp; everyday <em>amenities</em>
+                </h3>
+                <p>Own a 150 sq. yd. independent plot with full access to gated township club living.</p>
+              </div>
+              <div className="amenity-grid">
+                {AMENITIES.map((a) => (
+                  <article className="amenity-card" key={a.title}>
+                    <div className="amenity-img">
+                      <img src={a.img} alt={a.alt} loading="lazy" />
+                    </div>
+                    <div className="amenity-cap">
+                      <strong>{a.title}</strong>
+                      <span>{a.sub}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
