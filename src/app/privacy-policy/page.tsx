@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
             color: 'var(--ink-soft)',
           }}
         >
-          <strong style={{ color: 'var(--ink)' }}>Channel Partner Disclosure:</strong> This website is operated by an independent real estate advisory and authorized marketing partner for information, price discovery, and private site visit scheduling in DLF Alameda, Sector 73, Gurugram. This is <strong>not</strong> the official website of DLF Limited. Project HRERA reference numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (verifiable at{' '}
+          <strong style={{ color: 'var(--ink)' }}>Channel Partner Disclosure:</strong> This website is operated by <strong style={{ color: 'var(--ink)' }}>ICONS</strong>, an authorized real estate channel partner (Agent RERA Registration No.: <strong style={{ color: 'var(--ink)' }}>HRERA-PKL-REA-730-2021</strong>, dated 24.12.2021, HRERA Panchkula), for information, price discovery, and private site visit scheduling in DLF Alameda, Sector 73, Gurugram. This is <strong>not</strong> the official website of DLF Limited. Project HRERA reference numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (verifiable at{' '}
           <a href="https://haryanarera.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>
             haryanarera.gov.in
           </a>

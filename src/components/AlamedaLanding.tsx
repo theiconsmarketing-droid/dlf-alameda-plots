@@ -1142,7 +1142,7 @@ export default function AlamedaLanding() {
             <span>Freehold Plotted Colony · 150 Sq. Yd. At Just ₹3.90 Cr*</span>
           </div>
           <div className="footer-rera">
-            <strong>Channel Partner Disclaimer &amp; RERA Disclosure:</strong> This website is operated by an independent real estate advisory and authorized marketing partner for information, price discovery, and site visit coordination in DLF Alameda, Sector 73, Gurugram. It is <strong>not</strong> the official website of DLF Limited. Project HRERA Reference Numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (verifiable at{' '}
+            <strong>Channel Partner Disclaimer &amp; RERA Disclosure:</strong> This website is operated by <strong>ICONS</strong>, an authorized real estate channel partner (Agent RERA Registration No.: <strong>HRERA-PKL-REA-730-2021</strong>, dated 24.12.2021, HRERA Panchkula), for information, price discovery, and site visit coordination in DLF Alameda, Sector 73, Gurugram. It is <strong>not</strong> the official website of DLF Limited. Project HRERA Reference Numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (verifiable at{' '}
             <a href="https://haryanarera.gov.in/" target="_blank" rel="noopener noreferrer">
               haryanarera.gov.in
             </a>
@@ -1330,7 +1330,7 @@ export default function AlamedaLanding() {
             Privacy Policy &amp; Channel Partner Disclosure
           </h3>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
-            <strong>Channel Partner Notice:</strong> This website is managed by an independent real estate advisory and authorized marketing partner for DLF Alameda, Sector 73, Gurugram. It is not the official website of DLF Limited. Project HRERA reference numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (haryanarera.gov.in).
+            <strong>Channel Partner Notice:</strong> This website is managed by <strong>ICONS</strong>, an authorized real estate channel partner (Agent RERA Registration No.: <strong>HRERA-PKL-REA-730-2021</strong>, dated 24.12.2021, HRERA Panchkula), for DLF Alameda, Sector 73, Gurugram. It is not the official website of DLF Limited. Project HRERA reference numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (haryanarera.gov.in).
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
             <strong>Confidentiality:</strong> We collect only the contact details and budget preferences you submit so our advisory desk can share the requested cost sheet and arrange a site visit. Your number is never sold to unrelated third parties.
