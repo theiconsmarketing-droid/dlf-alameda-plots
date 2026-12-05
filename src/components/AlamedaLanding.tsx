@@ -510,14 +510,16 @@ export default function AlamedaLanding() {
               className="hero-kicker"
               style={{
                 fontFamily: 'var(--font-sans)',
-                letterSpacing: '0.04em',
+                fontWeight: 600,
+                letterSpacing: '0.03em',
                 textTransform: 'none',
-                fontSize: '14px',
+                fontSize: '15px',
+                color: 'rgba(255, 255, 255, 0.92)',
                 marginTop: '12px',
                 marginBottom: 0,
               }}
             >
-              Sector 73, Southern Peripheral Road, Gurugram
+              Sector 73, Gurugram
             </span>
           </div>
           <div className="hero-right">
