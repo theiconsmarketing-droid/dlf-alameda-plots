@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>1. Information We Collect</h2>
         <p style={{ color: 'var(--ink-soft)' }}>
-          When you request a cost sheet, plot availability list, or private site visit on this website, we collect only the details you choose to share: your name, 10-digit mobile number, optional email address, plot size preference, indicative budget bracket, and standard campaign attribution parameters.
+          When you request a cost sheet, plot availability list, or private site visit on this website, we collect only the details you choose to share: your name, 10-digit mobile number, preferred next step, and standard campaign attribution parameters.
         </p>
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>2. How We Use Your Information</h2>
@@ -89,12 +89,12 @@ export default function PrivacyPolicyPage() {
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>3. Data Protection &amp; No Spam Policy</h2>
         <p style={{ color: 'var(--ink-soft)' }}>
-          We do not sell, rent, or trade your mobile number or email address to unrelated third-party telemarketers. By submitting your details, you consent to receive a direct response via phone call, SMS, or WhatsApp from our advisory desk regarding DLF Alameda plots.
+          We do not sell, rent, or trade your mobile number to unrelated third-party telemarketers. By submitting your details, you consent to receive a direct response via phone call, SMS, or WhatsApp from our advisory desk regarding DLF Alameda plots.
         </p>
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>4. Representative Visuals &amp; Pricing Disclaimer</h2>
         <p style={{ color: 'var(--ink-soft)' }}>
-          Architectural visuals shown on this website are representative depictions for illustration. Buyers are advised to inspect the physical plot, surrounding roads, and original title documents in Sector 73 before making a purchase decision. All prices, down payments, and EMI figures are indicative and subject to availability, plot orientation, and statutory charges.
+          Architectural visuals shown on this website are representative depictions for illustration. Buyers are advised to visit the physical plot, surrounding roads, and review original title documents in Sector 73 before making a purchase decision. All exclusive prices and market comparisons are indicative and subject to availability and statutory charges.
         </p>
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>5. Opt-Out &amp; Data Deletion</h2>

@@ -7,9 +7,7 @@ import { WA_NUMBER } from '@/data/alameda';
 interface StoredLead {
   name?: string;
   phone?: string;
-  email?: string;
   topic?: string;
-  budget?: string;
 }
 
 const TIMELINE_OPTS = ['Within 30 Days', '1 to 3 Months', 'Just Exploring'];
@@ -36,7 +34,6 @@ export default function ThankYouClient() {
     `Hi, I just requested ${lead.topic || 'DLF Alameda details'}.`,
     lead.name ? `Name: ${lead.name}` : '',
     lead.phone ? `Phone: ${lead.phone}` : '',
-    lead.budget ? `Indicative Budget: ${lead.budget}` : '',
     `Timeline: ${timeline}`,
     `Purpose: ${purpose}`,
   ]
@@ -123,7 +120,7 @@ export default function ThankYouClient() {
           >
             <strong>{lead.topic || 'DLF Alameda Plot Inquiry'}</strong>
             <span style={{ fontSize: '12.5px', color: 'var(--ink-soft)' }}>
-              {[lead.phone, lead.budget, lead.email].filter(Boolean).join(' · ')}
+              {[lead.phone, '150 Sq. Yd. · ₹3.90 Cr*'].filter(Boolean).join(' · ')}
             </span>
           </div>
         )}

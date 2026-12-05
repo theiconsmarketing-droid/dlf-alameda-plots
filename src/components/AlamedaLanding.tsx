@@ -1,18 +1,14 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ACTUAL_PLOT_PHOTOS,
-  AMENITIES,
-  BUDGET_OPTIONS,
   CALL_TEL,
-  DOWN_PAYMENT_OPTIONS,
   FAQ_ITEMS,
   GALLERY_ITEMS,
   LANDMARKS,
-  TENURE_OPTIONS,
   TOWNSHIP_HIGHLIGHTS,
   WA_DEFAULT_TEXT,
   WA_NUMBER,
@@ -34,13 +30,6 @@ declare global {
       };
     };
   }
-}
-
-function formatInrCompact(amount: number): string {
-  const abs = Math.abs(amount);
-  if (abs >= 10000000) return `₹ ${(amount / 10000000).toFixed(2)} Cr`;
-  if (abs >= 100000) return `₹ ${(amount / 100000).toFixed(2)} Lakh`;
-  return `₹ ${Math.round(amount).toLocaleString('en-IN')}`;
 }
 
 function isValidPhone(raw: string): boolean {
@@ -101,25 +90,6 @@ export default function AlamedaLanding() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // EMI state (min ₹1.50 Cr down payment)
-  const [downInr, setDownInr] = useState<number>(15000000);
-  const [years, setYears] = useState<number>(20);
-  const emiCalc = useMemo(() => {
-    const price = 39000000;
-    const rate = 8.75;
-    const clampedDown = Math.max(15000000, Math.min(price - 1000000, downInr));
-    const loan = Math.max(0, price - clampedDown);
-    const months = years * 12;
-    const r = rate / 12 / 100;
-    const factor = Math.pow(1 + r, months);
-    const emi = Math.round((loan * r * factor) / (factor - 1));
-    return {
-      downLabel: formatInrCompact(clampedDown),
-      loanLabel: formatInrCompact(loan),
-      monthlyLabel: `₹ ${emi.toLocaleString('en-IN')}`,
-    };
-  }, [downInr, years]);
-
   // Landmarks mobile clamp
   const [isCompactViewport, setIsCompactViewport] = useState(false);
   const [showAllLandmarks, setShowAllLandmarks] = useState(false);
@@ -134,22 +104,16 @@ export default function AlamedaLanding() {
   const [policyOpen, setPolicyOpen] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
-  // Modal form state
+  // Modal form state (Name + Mobile only)
   const [mName, setMName] = useState('');
   const [mPhone, setMPhone] = useState('');
-  const [mEmail, setMEmail] = useState('');
-  const [mBudget, setMBudget] = useState(BUDGET_OPTIONS[0].value);
   const [mErrPhone, setMErrPhone] = useState('');
-  const [mErrEmail, setMErrEmail] = useState('');
 
-  // Inline inquiry form state
+  // Inline inquiry form state (Name + Mobile + Next Step)
   const [fName, setFName] = useState('');
   const [fPhone, setFPhone] = useState('');
-  const [fEmail, setFEmail] = useState('');
   const [fMode, setFMode] = useState('Cost Sheet & Price Breakup');
-  const [fBudget, setFBudget] = useState(BUDGET_OPTIONS[0].value);
   const [fErrPhone, setFErrPhone] = useState('');
-  const [fErrEmail, setFErrEmail] = useState('');
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT_TEXT)}`;
 
@@ -157,7 +121,6 @@ export default function AlamedaLanding() {
     setModalTopic(topic || 'Request Cost Sheet');
     setModalSpec(spec || '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*');
     setMErrPhone('');
-    setMErrEmail('');
     setModalOpen(true);
     setDrawerOpen(false);
   };
@@ -386,22 +349,15 @@ export default function AlamedaLanding() {
   const submitModal = (e: React.FormEvent) => {
     e.preventDefault();
     setMErrPhone('');
-    setMErrEmail('');
-    let ok = true;
     const phoneTrim = mPhone.trim();
-    const emailTrim = mEmail.trim();
     if (!phoneTrim) {
       setMErrPhone('Mobile number is required.');
-      ok = false;
-    } else if (!isValidPhone(phoneTrim)) {
+      return;
+    }
+    if (!isValidPhone(phoneTrim)) {
       setMErrPhone('Enter a valid 10-digit Indian mobile number (starts with 6 to 9).');
-      ok = false;
+      return;
     }
-    if (emailTrim && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailTrim)) {
-      setMErrEmail('Enter a valid email or leave blank.');
-      ok = false;
-    }
-    if (!ok) return;
     try {
       sessionStorage.setItem(
         'alamedaLead',
@@ -409,8 +365,6 @@ export default function AlamedaLanding() {
           topic: modalTopic,
           name: mName.trim(),
           phone: phoneTrim,
-          email: emailTrim,
-          budget: mBudget,
           ...getCampaignParams(),
         })
       );
@@ -421,22 +375,15 @@ export default function AlamedaLanding() {
   const submitInline = (e: React.FormEvent) => {
     e.preventDefault();
     setFErrPhone('');
-    setFErrEmail('');
-    let ok = true;
     const phoneTrim = fPhone.trim();
-    const emailTrim = fEmail.trim();
     if (!phoneTrim) {
       setFErrPhone('Mobile number is required.');
-      ok = false;
-    } else if (!isValidPhone(phoneTrim)) {
+      return;
+    }
+    if (!isValidPhone(phoneTrim)) {
       setFErrPhone('Enter a valid 10-digit Indian mobile number (starts with 6 to 9).');
-      ok = false;
+      return;
     }
-    if (emailTrim && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailTrim)) {
-      setFErrEmail('Enter a valid email or leave blank.');
-      ok = false;
-    }
-    if (!ok) return;
     try {
       sessionStorage.setItem(
         'alamedaLead',
@@ -444,8 +391,6 @@ export default function AlamedaLanding() {
           topic: `${fMode} · 150 Sq. Yd. Freehold Plot`,
           name: fName.trim(),
           phone: phoneTrim,
-          email: emailTrim,
-          budget: fBudget,
           ...getCampaignParams(),
         })
       );
@@ -525,7 +470,7 @@ export default function AlamedaLanding() {
               {[
                 { href: '#why', label: 'Overview' },
                 { href: '#gallery', label: 'Gallery' },
-                { href: '#pricing', label: 'Pricing & EMI' },
+                { href: '#pricing', label: 'Pricing & Deal' },
                 { href: '#location', label: 'Location' },
                 { href: '#faq', label: 'FAQ' },
                 { href: '#inquire', label: 'Site Visit' },
@@ -572,21 +517,28 @@ export default function AlamedaLanding() {
             </span>
           </div>
           <div className="hero-right">
+            <div className="hero-offer-highlight">
+              <span className="hero-offer-tag">Exclusive Offer</span>
+              <p className="hero-below-market">Below Market Price</p>
+            </div>
             <p className="hero-desc">
-              Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* inside DLF&apos;s settled 114-acre gated township. Inspect your exact plot and street before you decide.
+              Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* (₹2.60 Lakh / Sq. Yd.) inside DLF&apos;s settled 114-acre gated township.
             </p>
             <div className="hero-specs">
               <div className="hero-spec-cell">
                 <span>At Just</span>
                 <strong>₹ 3.90 Cr*</strong>
+                <small className="hero-spec-sub">₹2.60 Lakh / Sq. Yd.</small>
               </div>
               <div className="hero-spec-cell">
                 <span>Plot Size</span>
                 <strong>150 Sq. Yd.</strong>
+                <small className="hero-spec-sub">Ready to Build</small>
               </div>
               <div className="hero-spec-cell">
-                <span>Possession</span>
-                <strong>Ready Now</strong>
+                <span>Availability</span>
+                <strong>Last 7 Plots</strong>
+                <small className="hero-spec-sub">Available Now</small>
               </div>
             </div>
             <div className="hero-actions">
@@ -625,10 +577,10 @@ export default function AlamedaLanding() {
               </h2>
               <div className="statement-cols">
                 <p className="statement-col">
-                  <strong>Walk your exact plot first.</strong> Every 150 sq. yd. plot in DLF Alameda comes with clear demarcation, wide tree-lined avenues, underground utilities, landscaped parks, and gated security active today.
+                  <strong>Ready-to-build 150 sq. yd. plots.</strong> Every parcel in DLF Alameda comes with clear demarcation, wide tree-lined avenues, underground utilities, landscaped parks, and 24x7 gated security.
                 </p>
                 <p className="statement-col">
-                  <strong>Immediate registry, zero wait.</strong> Choose from select regular, corner, and park-facing 150 sq. yd. plots at just ₹3.90 Cr*, with direct sale-deed execution and major bank plot loan support.
+                  <strong>Exclusive below-market pricing.</strong> Secure a 150 sq. yd. freehold plot at just ₹2.60 Lakh / Sq. Yd. (₹3.90 Cr*) against ₹3.50 Lakh / Sq. Yd. market fair value. Last 7 plots available.
                 </p>
               </div>
             </div>
@@ -645,8 +597,32 @@ export default function AlamedaLanding() {
                 color: 'var(--accent)',
               }}
             >
-              Actual Site Images
+              Actual Site Images · 4 × 150 Sq. Yd. Plot Mapping (1 to 4)
             </p>
+
+            <div className="plot-map-wide">
+              <img
+                src="/assets/plot-actual-04.jpg"
+                alt="Wide frontage view divided into 4 contiguous 150 sq. yd. plots (Plot 1 to Plot 4) in DLF Alameda, Sector 73"
+                loading="lazy"
+              />
+              <span className="plot-map-badge">
+                Actual Site Image · Divided Into 4 × 150 Sq. Yd. Plots
+              </span>
+              <div className="plot-map-divisions" role="group" aria-label="4 contiguous 150 sq. yd. plot divisions">
+                {ACTUAL_PLOT_PHOTOS.map((item) => (
+                  <button
+                    key={item.plotNo}
+                    type="button"
+                    className="plot-map-zone"
+                    onClick={() => setLightboxItem(item)}
+                  >
+                    <span className="plot-zone-pill">Plot {item.plotNo}</span>
+                    <span className="plot-zone-size">150 Sq. Yd.</span>
+                  </button>
+                ))}
+              </div>
+            </div>
 
             <div className="actual-plots-grid">
               {ACTUAL_PLOT_PHOTOS.map((item) => (
@@ -657,6 +633,7 @@ export default function AlamedaLanding() {
                   onClick={() => setLightboxItem(item)}
                 >
                   <div className="gallery-img-wrap">
+                    <span className="plot-card-num">0{item.plotNo}</span>
                     <img src={item.src} alt={item.alt} loading="lazy" />
                   </div>
                   <div className="gallery-meta">
@@ -750,34 +727,7 @@ export default function AlamedaLanding() {
           </div>
         </section>
 
-        {/* 6. Township Clubhouse & Everyday Amenities */}
-        <section id="amenities" className="arch-sec">
-          <div className="wrap">
-            <div className="amenity-strip" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }} aria-label="Township clubhouse and everyday amenities">
-              <div className="amenity-strip-head">
-                <h3>
-                  Township clubhouse &amp; everyday <em>amenities</em>
-                </h3>
-                <p>Own a 150 sq. yd. independent plot with full access to gated township club living.</p>
-              </div>
-              <div className="amenity-grid">
-                {AMENITIES.map((a) => (
-                  <article className="amenity-card" key={a.title}>
-                    <div className="amenity-img">
-                      <img src={a.img} alt={a.alt} loading="lazy" />
-                    </div>
-                    <div className="amenity-cap">
-                      <strong>{a.title}</strong>
-                      <span>{a.sub}</span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Staggered 2-Column Editorial Township Gallery */}
+        {/* 5. Staggered 2-Column Editorial Township Gallery */}
         <section id="gallery" className="arch-sec">
           <div className="wrap">
             <div className="gallery-head">
@@ -808,18 +758,18 @@ export default function AlamedaLanding() {
           </div>
         </section>
 
-        {/* 7. 150 Sq. Yd. Pricing & One-Tap EMI */}
+        {/* 6. 150 Sq. Yd. Exclusive Deal & Market Value Comparison */}
         <section id="pricing" className="arch-sec soft">
           <div className="wrap">
-            <h2 className="indent-h2">150 Sq. Yd. pricing and monthly loan estimate.</h2>
+            <h2 className="indent-h2">Below market value pricing comparison.</h2>
 
             <div className="plan-single">
               <div className="plan-single-info">
-                <span className="plan-tag">Available Now · Sector 73</span>
+                <span className="plan-tag">Last 7 Plots Available · Sector 73</span>
                 <h3 className="plan-title">150 Sq. Yd. Freehold Plot</h3>
                 <div className="plan-price">At just ₹ 3.90 Cr*</div>
                 <p className="plan-note" style={{ marginBottom: 0 }}>
-                  Clear HRERA title · Direct registry · Ready for immediate possession
+                  ₹2.60 Lakh / Sq. Yd. · Clear HRERA title · Ready to build
                 </p>
               </div>
               <div className="plan-single-actions">
@@ -844,61 +794,64 @@ export default function AlamedaLanding() {
               </div>
             </div>
 
-            <div className="emi-box">
-              <div className="emi-left">
-                <h3>Monthly Plot Loan Estimate</h3>
-                <p className="emi-note">Indicative calculation for a ₹3.90 Cr plot at 8.75% bank rate.</p>
+            <div className="deal-compare-box">
+              <div className="deal-compare-left">
+                <span className="deal-kicker">Today&apos;s Value Breakdown</span>
+                <h3>Market Fair Value vs. Today&apos;s Exclusive Deal</h3>
+                <p className="deal-sub">
+                  Save ₹90,000 per sq. yd. on ready-to-build 150 sq. yd. plots in Sector 73 while the last 7 plots remain open.
+                </p>
 
-                <div className="emi-group">
-                  <span className="emi-lbl">Down Payment (Minimum ₹1.50 Cr)</span>
-                  <div className="emi-btns" role="group" aria-label="Choose down payment">
-                    {DOWN_PAYMENT_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        className="emi-opt"
-                        aria-pressed={downInr === opt.value}
-                        onClick={() => setDownInr(opt.value)}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
+                <div className="deal-rows">
+                  <div className="deal-row muted">
+                    <div>
+                      <span className="deal-row-lbl">Market Fair Value</span>
+                      <span className="deal-row-note">Prevailing Sector 73 rate</span>
+                    </div>
+                    <div className="deal-row-val">
+                      <strong>₹ 3.50 Lakh</strong>
+                      <span>/ Sq. Yd. (₹5.25 Cr)</span>
+                    </div>
                   </div>
-                </div>
-
-                <div className="emi-group">
-                  <span className="emi-lbl">Repayment Tenure</span>
-                  <div className="emi-btns" role="group" aria-label="Choose loan tenure">
-                    {TENURE_OPTIONS.map((y) => (
-                      <button
-                        key={y}
-                        type="button"
-                        className="emi-opt"
-                        aria-pressed={years === y}
-                        onClick={() => setYears(y)}
-                      >
-                        {y} Years
-                      </button>
-                    ))}
+                  <div className="deal-row active">
+                    <div>
+                      <span className="deal-row-lbl">Today&apos;s Deal At</span>
+                      <span className="deal-row-note">Exclusive direct plot offer</span>
+                    </div>
+                    <div className="deal-row-val">
+                      <strong>₹ 2.60 Lakh</strong>
+                      <span>/ Sq. Yd. (₹3.90 Cr*)</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="emi-right" aria-live="polite">
-                <div className="emi-hero">
-                  <span className="emi-lbl">Estimated Monthly EMI</span>
-                  <div className="emi-val-big">{emiCalc.monthlyLabel}</div>
-                </div>
-                <div className="emi-sub-grid">
+              <div className="deal-compare-right">
+                <span className="deal-pill">Exclusive Benefit</span>
+                <div className="deal-save-big">₹ 1.35 Cr</div>
+                <p className="deal-math">
+                  ₹90,000 / Sq. Yd. × 150 Sq. Yd. below market price
+                </p>
+                <div className="deal-mini-grid">
                   <div>
-                    <span className="emi-lbl">Down Payment</span>
-                    <div className="emi-val-sm">{emiCalc.downLabel}</div>
+                    <span>Plot Size</span>
+                    <strong>150 Sq. Yd.</strong>
                   </div>
                   <div>
-                    <span className="emi-lbl">Loan Amount</span>
-                    <div className="emi-val-sm">{emiCalc.loanLabel}</div>
+                    <span>Status</span>
+                    <strong>Last 7 Plots</strong>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  className="btn btn-light"
+                  style={{ width: '100%' }}
+                  onClick={() =>
+                    openLeadModal('Lock Exclusive ₹3.90 Cr* Deal', '₹2.60 Lakh / Sq. Yd. · 150 Sq. Yd.')
+                  }
+                >
+                  Lock Below-Market Price
+                </button>
               </div>
             </div>
           </div>
@@ -1021,12 +974,12 @@ export default function AlamedaLanding() {
                   Walk the plot before you decide.
                 </h2>
                 <p style={{ margin: 0, fontSize: '15.5px', color: 'var(--ink-soft)', maxWidth: '44ch' }}>
-                  Request the block-wise 150 sq. yd. availability and full cost breakup, or schedule a guided walkthrough in Sector 73.
+                  Request the full 150 sq. yd. cost breakup at ₹2.60 Lakh / Sq. Yd. or schedule a guided walkthrough in Sector 73 while the last 7 plots remain available.
                 </p>
                 <ul className="inquire-points">
-                  <li>Complete price breakup including stamp duty and registry</li>
-                  <li>Current 150 sq. yd. regular, corner, and park-facing plot list</li>
-                  <li>Guided visit through completed avenues and available streets</li>
+                  <li>Complete price breakup at ₹3.90 Cr* (₹2.60 Lakh / Sq. Yd.)</li>
+                  <li>Availability across the last 7 ready-to-build 150 sq. yd. plots</li>
+                  <li>Guided visit through completed avenues and Plot 1 to 4 frontage</li>
                 </ul>
               </div>
 
@@ -1061,21 +1014,7 @@ export default function AlamedaLanding() {
                   <span className="form-err">{fErrPhone}</span>
                 </div>
 
-                <div className="field">
-                  <label htmlFor="email">Email (Optional)</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="you@domain.com"
-                    autoComplete="email"
-                    value={fEmail}
-                    onChange={(e) => setFEmail(e.target.value)}
-                  />
-                  <span className="form-err">{fErrEmail}</span>
-                </div>
-
-                <div className="field">
+                <div className="field full">
                   <label htmlFor="visitMode">Preferred Next Step</label>
                   <select
                     id="visitMode"
@@ -1087,23 +1026,6 @@ export default function AlamedaLanding() {
                     <option value="On-Site Walkthrough">On-Site Walkthrough</option>
                     <option value="Private Video Briefing">Private Video Briefing</option>
                   </select>
-                </div>
-
-                <div className="field full">
-                  <label>Indicative Budget Bracket</label>
-                  <div className="budget-pills" role="group" aria-label="Select indicative budget">
-                    {BUDGET_OPTIONS.map((b) => (
-                      <button
-                        key={b.value}
-                        type="button"
-                        className="budget-pill"
-                        aria-pressed={fBudget === b.value}
-                        onClick={() => setFBudget(b.value)}
-                      >
-                        {b.label}
-                      </button>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="field full">
@@ -1149,7 +1071,7 @@ export default function AlamedaLanding() {
             ).
           </div>
           <p className="footer-disc">
-            Indicative pricing, down payment tiers, and EMI estimates are for planning reference only and remain subject to plot orientation, live resale availability, and statutory charges. Architectural visuals and the construction timelapse video shown on this page are artist&apos;s impressions for illustration only and are not actual developer renders; buyers are advised to inspect the physical plot and title documents in Sector 73 during a guided walkthrough.
+            Indicative pricing and market value comparisons are for reference only and remain subject to plot availability and statutory charges. Architectural visuals and the construction timelapse video shown on this page are artist&apos;s impressions for illustration only and are not actual developer renders; buyers are advised to visit Sector 73 and verify original title documents during a guided walkthrough.
           </p>
           <div className="footer-links">
             <button type="button" className="policy-trigger" onClick={() => setPolicyOpen(true)}>
@@ -1197,105 +1119,78 @@ export default function AlamedaLanding() {
           if (e.target === e.currentTarget) setModalOpen(false);
         }}
       >
-        <div className="modal-card">
-          <button
-            type="button"
-            className="modal-close"
-            aria-label="Close popup"
-            onClick={() => setModalOpen(false)}
-          >
-            ×
-          </button>
-          <img className="modal-logo" src="/assets/dlf-alameda-logo.png" alt="DLF Alameda" />
-          <div className="modal-spec">{modalSpec}</div>
-          <h3 className="modal-title" id="modalTitle">
-            {modalTopic}
-          </h3>
-          <p className="modal-sub">
-            Share your number to receive the full price breakup and private visit slots.
-          </p>
-
-          <form className="modal-form" onSubmit={submitModal} noValidate>
-            <div className="field">
-              <label htmlFor="mName">Name</label>
-              <input
-                id="mName"
-                name="mName"
-                type="text"
-                placeholder="Your name"
-                autoComplete="name"
-                value={mName}
-                onChange={(e) => setMName(e.target.value)}
-              />
-              <span className="form-err" />
-            </div>
-
-            <div className="field">
-              <label htmlFor="mPhone">Mobile Number *</label>
-              <input
-                id="mPhone"
-                name="mPhone"
-                type="tel"
-                inputMode="numeric"
-                maxLength={14}
-                placeholder="10-digit mobile number"
-                autoComplete="tel"
-                value={mPhone}
-                onChange={(e) => setMPhone(e.target.value)}
-                required
-              />
-              <span className="form-err">{mErrPhone}</span>
-            </div>
-
-            <div className="field">
-              <label>Indicative Budget *</label>
-              <div className="budget-pills" role="group" aria-label="Select indicative budget">
-                {BUDGET_OPTIONS.map((b) => (
-                  <button
-                    key={b.value}
-                    type="button"
-                    className="budget-pill"
-                    aria-pressed={mBudget === b.value}
-                    onClick={() => setMBudget(b.value)}
-                  >
-                    {b.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="field">
-              <label htmlFor="mEmail">Email (Optional)</label>
-              <input
-                id="mEmail"
-                name="mEmail"
-                type="email"
-                placeholder="you@domain.com"
-                autoComplete="email"
-                value={mEmail}
-                onChange={(e) => setMEmail(e.target.value)}
-              />
-              <span className="form-err">{mErrEmail}</span>
-            </div>
-
-            <button type="submit" className="btn btn-dark" style={{ width: '100%' }}>
-              Submit Request
+        <div className="modal-card modal-lead-card">
+          <div className="modal-head-dark">
+            <img className="modal-logo" src="/assets/dlf-alameda-logo.png" alt="DLF Alameda" />
+            <button
+              type="button"
+              className="modal-close"
+              aria-label="Close popup"
+              onClick={() => setModalOpen(false)}
+            >
+              ×
             </button>
+          </div>
+          <div className="modal-body-pad">
+            <div className="modal-spec">{modalSpec}</div>
+            <h3 className="modal-title" id="modalTitle">
+              {modalTopic}
+            </h3>
+            <p className="modal-sub">
+              Share your name and mobile number to receive the full price breakup and private visit slots.
+            </p>
 
-            <div className="trust-note">
-              <LockIcon />
-              <span>
-                Your information is secure and confidential ·{' '}
-                <button
-                  type="button"
-                  className="policy-trigger"
-                  onClick={() => setPolicyOpen(true)}
-                >
-                  Privacy Policy
-                </button>
-              </span>
-            </div>
-          </form>
+            <form className="modal-form" onSubmit={submitModal} noValidate>
+              <div className="field">
+                <label htmlFor="mName">Name</label>
+                <input
+                  id="mName"
+                  name="mName"
+                  type="text"
+                  placeholder="Your name"
+                  autoComplete="name"
+                  value={mName}
+                  onChange={(e) => setMName(e.target.value)}
+                />
+                <span className="form-err" />
+              </div>
+
+              <div className="field">
+                <label htmlFor="mPhone">Mobile Number *</label>
+                <input
+                  id="mPhone"
+                  name="mPhone"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={14}
+                  placeholder="10-digit mobile number"
+                  autoComplete="tel"
+                  value={mPhone}
+                  onChange={(e) => setMPhone(e.target.value)}
+                  required
+                />
+                <span className="form-err">{mErrPhone}</span>
+              </div>
+
+              <button type="submit" className="btn btn-dark" style={{ width: '100%' }}>
+                Submit Request
+              </button>
+
+              <div className="trust-note">
+                <LockIcon />
+                <span>
+                  Your information is secure and confidential ·{' '}
+                  <button
+                    type="button"
+                    className="policy-trigger"
+                    onClick={() => setPolicyOpen(true)}
+                  >
+                    Privacy Policy
+                  </button>
+                </span>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -1333,10 +1228,10 @@ export default function AlamedaLanding() {
             <strong>Channel Partner Notice:</strong> This website is managed by <strong>ICONS</strong>, an authorized real estate channel partner (Agent RERA Registration No.: <strong>HRERA-PKL-REA-730-2021</strong>, dated 24.12.2021, HRERA Panchkula), for DLF Alameda, Sector 73, Gurugram. It is not the official website of DLF Limited. Project HRERA reference numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (haryanarera.gov.in).
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
-            <strong>Confidentiality:</strong> We collect only the contact details and budget preferences you submit so our advisory desk can share the requested cost sheet and arrange a site visit. Your number is never sold to unrelated third parties.
+            <strong>Confidentiality:</strong> We collect only the contact details you submit so our advisory desk can share the requested cost sheet and arrange a site visit. Your number is never sold to unrelated third parties.
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
-            <strong>Representative Visuals:</strong> Architectural visuals on this page are representative depictions for illustration. Buyers are advised to inspect the physical plot and title deeds in Sector 73.
+            <strong>Representative Visuals:</strong> Architectural visuals on this page are representative depictions for illustration. Buyers are advised to visit Sector 73 and verify title deeds before booking.
           </p>
           <p style={{ marginTop: '16px' }}>
             <Link href="/privacy-policy" style={{ fontWeight: 600, textDecoration: 'underline' }}>

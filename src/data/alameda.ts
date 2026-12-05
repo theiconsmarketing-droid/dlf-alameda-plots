@@ -41,8 +41,8 @@ export const TOWNSHIP_HIGHLIGHTS: TownshipHighlight[] = [
   {
     metric: '150 Sq. Yd.',
     title: 'Ready-to-Build Plots',
-    desc: 'Freehold plots in quiet blocks; regular, corner & park-facing.',
-    tag: 'Ready Now',
+    desc: 'Demarcated freehold parcels in settled Sector 73 residential blocks.',
+    tag: 'Last 7 Plots',
   },
   {
     metric: 'Freehold',
@@ -67,12 +67,6 @@ export const TOWNSHIP_HIGHLIGHTS: TownshipHighlight[] = [
     title: 'Prime SPR Road Access',
     desc: '400m off SPR, 6 mins to NH-48, next to DLF Corporate Greens.',
     tag: 'Connected',
-  },
-  {
-    metric: 'DLF Plots',
-    title: 'Strong Resale Demand',
-    desc: 'Scarce 150 sq. yd. supply in a flagship township with high liquidity.',
-    tag: 'High Demand',
   },
 ];
 
@@ -115,34 +109,38 @@ export const AMENITIES: AmenityItem[] = [
   },
 ];
 
-export const ACTUAL_PLOT_PHOTOS: GalleryItem[] = [
+export const ACTUAL_PLOT_PHOTOS: (GalleryItem & { plotNo: number })[] = [
   {
+    plotNo: 1,
     src: '/assets/plot-actual-01.jpg',
-    title: 'Front Plot & Boundary View',
-    sub: 'Cleanly demarcated 150 sq. yd. frontage with paved footpath',
-    desc: 'Cleaned on-site view of the 150 sq. yd. plot showing the paved road, grey interlock footpath, boundary wall, and surrounding residences.',
-    alt: 'Cleaned front view of actual 150 sq. yd. plot in Sector 73',
+    title: 'Plot 1 · 150 Sq. Yd. Frontage',
+    sub: 'Demarcated Plot 1 facing wide internal road and footpath',
+    desc: 'Actual cleaned view of Plot 1 (150 sq. yd.) showing the paved road, grey interlock footpath, boundary wall, and surrounding residences.',
+    alt: 'Plot 1 actual cleaned view of 150 sq. yd. plot in Sector 73',
   },
   {
+    plotNo: 2,
     src: '/assets/plot-actual-02.jpg',
-    title: 'Wide Street & Corner Approach',
-    sub: 'Paved internal road, streetlights, and settled neighborhood',
-    desc: 'Cleaned diagonal street view highlighting the wide asphalt road, yellow-and-black curb, street lighting, and neighboring homes.',
-    alt: 'Cleaned diagonal street view of actual 150 sq. yd. plot',
+    title: 'Plot 2 · 150 Sq. Yd. Street Span',
+    sub: 'Plot 2 along wide asphalt avenue with streetlights and curbs',
+    desc: 'Actual cleaned diagonal view highlighting Plot 2 (150 sq. yd.), the paved internal road, yellow-and-black curb, street lighting, and neighboring homes.',
+    alt: 'Plot 2 actual cleaned street view of 150 sq. yd. plot',
   },
   {
+    plotNo: 3,
     src: '/assets/plot-actual-03.jpg',
-    title: 'Direct Plot Frontage',
-    sub: 'Level ready-to-build ground with clear boundary wall',
-    desc: 'Cleaned straight-on view of the leveled plot ground, freshly finished boundary wall, and paved footpath frontage.',
-    alt: 'Cleaned straight-on frontage view of actual 150 sq. yd. plot',
+    title: 'Plot 3 · 150 Sq. Yd. Center Lot',
+    sub: 'Level ready-to-build ground of Plot 3 with boundary wall',
+    desc: 'Actual cleaned straight-on view of Plot 3 (150 sq. yd.) showing the leveled plot ground, finished boundary wall, and paved footpath frontage.',
+    alt: 'Plot 3 actual cleaned frontage view of 150 sq. yd. plot',
   },
   {
+    plotNo: 4,
     src: '/assets/plot-actual-04.jpg',
-    title: 'Wide Road & Plot Span',
-    sub: 'Full front span with open street access and utilities',
-    desc: 'Cleaned wide view showing the full front span of the plot, paved interlock footpath, and established surrounding neighborhood.',
-    alt: 'Cleaned wide span view of actual 150 sq. yd. plot',
+    title: 'Plot 4 · 150 Sq. Yd. End Parcel',
+    sub: 'Plot 4 frontage with clear boundary and paved avenue access',
+    desc: 'Actual cleaned wide view covering Plot 4 (150 sq. yd.), paved interlock footpath, and established surrounding neighborhood.',
+    alt: 'Plot 4 actual cleaned wide view of 150 sq. yd. plot',
   },
 ];
 
@@ -236,12 +234,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: 'Yes. Major Indian private and public sector banks offer both plot-purchase and plot-plus-construction loans here, typically up to 75% to 80% of registered agreement value based on eligibility.',
   },
   {
-    q: 'Are corner and park-facing 150 sq. yd. plots available?',
-    a: 'Yes. Select regular, corner, and park-facing 150 sq. yd. plots are available across settled blocks in Sector 73. Request the live block-wise availability list before your site visit to compare exact plot orientations and pricing.',
+    q: 'Are 150 sq. yd. plots ready for immediate registry?',
+    a: 'Yes. Only the last 7 ready-to-build 150 sq. yd. freehold plots are available at this exclusive ₹2.60 Lakh / Sq. Yd. (₹3.90 Cr*) pricing, ready for direct sale-deed execution.',
   },
   {
-    q: 'Do plot owners get access to the clubhouse and township amenities?',
-    a: "Yes. Residents inside the 114-acre DLF Alameda township enjoy access to the landscaped parks, walking trails, kids' play areas, daily community shopping, and the township clubhouse with gym and swimming pool, subject to standard society membership norms.",
+    q: 'How is the ₹3.90 Cr* price below market fair value?',
+    a: 'Prevailing market fair value for comparable ready-to-build freehold plots in Sector 73 stands around ₹3.50 Lakh / Sq. Yd. (₹5.25 Cr). At today’s exclusive offer of ₹2.60 Lakh / Sq. Yd. (₹3.90 Cr*), buyers save ₹90,000 per sq. yd., or ₹1.35 Cr across 150 sq. yd.',
   },
 ];
 

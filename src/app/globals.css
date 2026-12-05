@@ -117,7 +117,7 @@
     .nav-logo {
       height: 34px;
       width: auto;
-      filter: invert(1);
+      filter: invert(1) brightness(2);
       transition: filter 0.3s var(--ease);
     }
 
@@ -251,22 +251,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
+      margin: -24px -24px 0;
+      padding: 20px 24px;
+      background: #141311;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .drawer-logo {
       height: 30px;
       width: auto;
+      filter: invert(1) brightness(2);
     }
 
     .drawer-close {
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
       font-size: 22px;
       cursor: pointer;
       display: grid;
@@ -461,15 +464,46 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 20px;
-      max-width: 480px;
+      gap: 16px;
+      max-width: 520px;
       text-align: right;
+    }
+
+    .hero-offer-highlight {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .hero-offer-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #274C3B;
+      color: #FAF9F6;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-below-market {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(30px, 3.4vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
     }
 
     .hero-desc {
       margin: 0;
-      font-size: clamp(16px, 1.35vw, 19px);
-      line-height: 1.45;
+      font-size: clamp(15px, 1.25vw, 17.5px);
+      line-height: 1.48;
       color: rgba(255, 255, 255, 0.90);
     }
 
@@ -508,8 +542,18 @@
       display: block;
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: 19px;
+      font-size: 20px;
+      line-height: 1.1;
       color: #FFFFFF;
+    }
+
+    .hero-spec-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .hero-actions {
@@ -1702,6 +1746,41 @@
       place-items: center;
     }
 
+    .modal-lead-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .modal-head-dark {
+      background: #141311;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-head-dark .modal-logo {
+      margin: 0;
+      height: 32px;
+      filter: invert(1) brightness(2);
+    }
+
+    .modal-head-dark .modal-close {
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      border-radius: 10px;
+    }
+
+    .modal-body-pad {
+      padding: 24px 28px 28px;
+    }
+
     .modal-logo {
       height: 34px;
       width: auto;
@@ -1830,6 +1909,28 @@
        RESPONSIVE (TABLET & MOBILE)
        ===================================================================== */
     @media (max-width: 1024px) {
+      .site-nav.scrolled {
+        background: rgba(20, 19, 17, 0.94);
+        border-bottom-color: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+      }
+
+      .site-nav .nav-logo,
+      .site-nav.scrolled .nav-logo {
+        filter: invert(1) brightness(2);
+      }
+
+      .site-nav.scrolled .nav-burger {
+        border-color: rgba(255, 255, 255, 0.38);
+        background: rgba(255, 255, 255, 0.08);
+        color: #FFFFFF;
+      }
+
+      .site-nav.scrolled .nav-cta {
+        background: #FAF9F6;
+        color: var(--ink);
+      }
+
       .wa-desktop-bar {
         display: none;
       }
@@ -1869,6 +1970,10 @@
         width: 100%;
       }
 
+      .hero-offer-highlight {
+        align-items: flex-start;
+      }
+
       .hero-actions {
         justify-content: flex-start;
       }
@@ -1885,6 +1990,7 @@
       .editorial-gallery,
       .pricing-grid,
       .emi-box,
+      .deal-compare-box,
       .loc-grid,
       .faq-grid,
       .inquire-grid {
@@ -1908,7 +2014,8 @@
 
       .vs-col.winner,
       .plan-col.featured,
-      .emi-left {
+      .emi-left,
+      .deal-compare-left {
         border-right: 0;
         border-bottom: 1px solid var(--line-strong);
       }
@@ -2049,6 +2156,108 @@
     .has-anim .anim-d4 { transition-delay: 240ms; }
     .has-anim .anim.settled { transition-delay: 0s !important; }
 
+    /* Wide 4-Plot Frontage Map (Divided 1, 2, 3, 4) */
+    .plot-map-wide {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      margin-bottom: 24px;
+      background: #141311;
+    }
+
+    .plot-map-wide img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 540px;
+      object-fit: cover;
+    }
+
+    .plot-map-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(20, 19, 17, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FAF9F6;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .plot-map-divisions {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .plot-map-zone {
+      appearance: none;
+      border: 0;
+      border-right: 2px dashed rgba(255, 255, 255, 0.84);
+      background: linear-gradient(180deg, rgba(16, 15, 13, 0.06) 0%, rgba(16, 15, 13, 0.04) 55%, rgba(16, 15, 13, 0.62) 100%);
+      color: #FFFFFF;
+      padding: 14px 8px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.25s var(--ease);
+    }
+
+    .plot-map-zone:last-child {
+      border-right: 0;
+    }
+
+    .plot-map-zone:hover,
+    .plot-map-zone:focus-visible {
+      background: linear-gradient(180deg, rgba(39, 76, 59, 0.16) 0%, rgba(39, 76, 59, 0.22) 55%, rgba(20, 19, 17, 0.78) 100%);
+    }
+
+    .plot-zone-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FAF9F6;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .plot-zone-size {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .plot-card-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(20, 19, 17, 0.84);
+      color: #FAF9F6;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
     /* Actual 150 Sq. Yd. Plot Photos Grid (Separate 2x2 Section) */
     .actual-plots-grid {
       display: grid;
@@ -2058,6 +2267,34 @@
 
     .actual-plots-grid .gallery-card:nth-child(even) {
       margin-top: 0;
+    }
+
+    @media (max-width: 680px) {
+      .plot-map-wide img {
+        aspect-ratio: 4 / 3;
+      }
+
+      .plot-map-badge {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        font-size: 10.5px;
+        padding: 5px 8px;
+        text-align: center;
+      }
+
+      .plot-map-zone {
+        padding: 10px 4px 10px;
+      }
+
+      .plot-zone-pill {
+        padding: 3px 7px;
+        font-size: 10.5px;
+      }
+
+      .plot-zone-size {
+        font-size: 9.5px;
+      }
     }
 
     /* Separate Construction Vision Video Section */
@@ -2215,14 +2452,193 @@
       }
     }
 
-    /* Compact 3x2 Township Highlights Grid */
-    .highlights-grid {
+    /* Market Fair Value vs. Today's Deal Comparison Card */
+    .deal-compare-box {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1.25fr 1fr;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+    }
+
+    .deal-compare-left {
+      padding: clamp(26px, 3.6vw, 42px);
+      border-right: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .deal-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .deal-compare-left h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(24px, 2.4vw, 32px);
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .deal-sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .deal-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .deal-row.muted {
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+
+    .deal-row.active {
+      background: rgba(39, 76, 59, 0.08);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .deal-row-lbl {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .deal-row-note {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .deal-row-val {
+      text-align: right;
+    }
+
+    .deal-row-val strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(22px, 2vw, 28px);
+      line-height: 1.05;
+    }
+
+    .deal-row.muted .deal-row-val strong {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .deal-row.active .deal-row-val strong {
+      color: var(--accent);
+    }
+
+    .deal-row-val span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .deal-compare-right {
+      padding: clamp(26px, 3.6vw, 42px);
+      background: #141311;
+      color: #FAF9F6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .deal-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #274C3B;
+      color: #FAF9F6;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .deal-save-big {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(38px, 4.2vw, 56px);
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .deal-math {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(250, 249, 246, 0.80);
+    }
+
+    .deal-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 0;
+      margin: 4px 0 6px;
+      border-top: 1px solid rgba(250, 249, 246, 0.16);
+      border-bottom: 1px solid rgba(250, 249, 246, 0.16);
+    }
+
+    .deal-mini-grid span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(250, 249, 246, 0.62);
+      margin-bottom: 2px;
+    }
+
+    .deal-mini-grid strong {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 19px;
+      color: #FFFFFF;
+    }
+
+    /* Compact Township Highlights Grid (Centered Flex for Balanced Rows) */
+    .highlights-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
     }
 
     .highlight-card {
+      flex: 1 1 360px;
+      max-width: calc((100% - 24px) / 3);
       padding: 15px 18px;
       border-radius: 10px;
       background: var(--card);
@@ -2278,14 +2694,18 @@
 
     @media (max-width: 980px) {
       .highlights-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+      }
+
+      .highlight-card {
+        max-width: calc((100% - 10px) / 2);
       }
     }
 
     @media (max-width: 640px) {
-      .highlights-grid {
-        grid-template-columns: 1fr;
+      .highlight-card {
+        flex: 1 1 100%;
+        max-width: 100%;
       }
     }
 
