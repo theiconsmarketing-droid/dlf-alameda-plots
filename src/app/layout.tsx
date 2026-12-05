@@ -31,6 +31,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5LTSLH67" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=AW-17352966330" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
         <link
           rel="preload"
           as="image"
