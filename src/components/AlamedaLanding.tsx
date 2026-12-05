@@ -499,6 +499,10 @@ export default function AlamedaLanding() {
         <div className="hero-bg" aria-hidden="true" />
         <div className="hero-bottom">
           <div className="hero-left">
+            <div className="hero-offer-highlight">
+              <span className="hero-offer-tag">Exclusive Offer</span>
+              <p className="hero-below-market">Below Market Price</p>
+            </div>
             <h1 className="hero-h1">
               DLF <em>Alameda</em>
             </h1>
@@ -517,13 +521,11 @@ export default function AlamedaLanding() {
             </span>
           </div>
           <div className="hero-right">
-            <div className="hero-offer-highlight">
-              <span className="hero-offer-tag">Exclusive Offer</span>
-              <p className="hero-below-market">Below Market Price</p>
-            </div>
-            <p className="hero-desc">
-              Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* (₹2.60 Lakh / Sq. Yd.) inside DLF&apos;s settled 114-acre gated township.
-            </p>
+            <ul className="hero-bullets">
+              <li>Ready-to-build 150 sq. yd. freehold plots</li>
+              <li>Just ₹3.90 Cr* (₹2.60 Lakh / Sq. Yd.)</li>
+              <li>Inside DLF&apos;s settled 114-acre gated township</li>
+            </ul>
             <div className="hero-specs">
               <div className="hero-spec-cell">
                 <span>At Just</span>
