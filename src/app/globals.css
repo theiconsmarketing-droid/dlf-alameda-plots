@@ -2633,6 +2633,7 @@
 
     .deal-row-val {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .deal-row-val strong {
@@ -2641,6 +2642,7 @@
       font-weight: 400;
       font-size: clamp(22px, 2vw, 28px);
       line-height: 1.05;
+      white-space: nowrap;
     }
 
     .deal-row.muted .deal-row-val strong {
@@ -2656,6 +2658,7 @@
       display: block;
       font-size: 12px;
       color: var(--ink-soft);
+      white-space: nowrap;
     }
 
     .deal-compare-right {
@@ -2688,6 +2691,7 @@
       font-size: clamp(38px, 4.2vw, 56px);
       line-height: 1;
       color: #FFFFFF;
+      white-space: nowrap;
     }
 
     .deal-math {
@@ -2721,6 +2725,52 @@
       font-weight: 400;
       font-size: 19px;
       color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .deal-compare-right .btn {
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 980px) {
+      .deal-compare-box {
+        grid-template-columns: 1fr;
+      }
+
+      .deal-compare-left {
+        border-right: 0;
+        border-bottom: 1px solid var(--line-strong);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .deal-compare-left,
+      .deal-compare-right {
+        padding: 24px 18px;
+      }
+
+      .deal-row {
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .deal-row-lbl {
+        font-size: 14px;
+      }
+
+      .deal-row-val strong {
+        font-size: 20px;
+      }
+
+      .deal-row-val span {
+        font-size: 11px;
+      }
+
+      .deal-compare-right .btn {
+        font-size: 14px;
+        padding: 13px 16px;
+      }
     }
 
     /* Compact Township Highlights Grid (Centered Flex for Balanced Rows) */
