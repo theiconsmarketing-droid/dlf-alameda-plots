@@ -5,6 +5,8 @@ const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://alamedaplotsbydlf.in';
 const FORMSUBMIT_TARGET = process.env.FORMSUBMIT_TARGET || 'theiconsmarketing@gmail.com';
 const SPREADSHEET_ID =
   process.env.GOOGLE_SHEETS_ID || '1dHUn884__C-k1mKZI59u0wxL4u5R4jGWx1kWIu5daXM';
+const DEFAULT_APPS_SCRIPT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbyhJLYh2xwHg9Dl7P0MpojRm0r0selMwSQ9VQVX2ROZ-u32DzpJfP-R3tyImHC7CWB2Fw/exec';
 
 interface LeadPayload {
   name?: string;
@@ -123,23 +125,9 @@ async function sendToFormSubmit(row: Record<string, string>) {
 }
 
 async function sendToGoogleSheet(row: Record<string, string>) {
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-  if (webhookUrl) {
-    const res = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(row),
-    });
-    const text = await res.text();
-    if (!res.ok) {
-      throw new Error(`Apps Script webhook failed (${res.status}): ${text.slice(0, 200)}`);
-    }
-    return { mode: 'webhook', status: res.status, response: text.slice(0, 200) };
-  }
-
   const saEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const saKey = process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY;
-  if (saEmail && saKey) {
+  if (saEmail && saKey && !process.env.GOOGLE_SHEETS_WEBHOOK_URL) {
     const token = await getServiceAccountToken(saEmail, saKey);
     const values = [
       [
@@ -174,11 +162,19 @@ async function sendToGoogleSheet(row: Record<string, string>) {
     return { mode: 'service_account', status: res.status, data };
   }
 
-  return {
-    mode: 'unconfigured',
-    message:
-      'Set GOOGLE_SHEETS_WEBHOOK_URL (or GOOGLE_SERVICE_ACCOUNT_EMAIL & GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY) in environment variables.',
-  };
+  const webhookUrl =
+    process.env.GOOGLE_SHEETS_WEBHOOK_URL || DEFAULT_APPS_SCRIPT_WEBHOOK_URL;
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(row),
+  });
+  const text = await res.text();
+  if (!res.ok) {
+    throw new Error(`Apps Script webhook failed (${res.status}): ${text.slice(0, 200)}`);
+  }
+  return { mode: 'webhook', status: res.status, response: text.slice(0, 200) };
 }
 
 export async function POST(req: Request) {
