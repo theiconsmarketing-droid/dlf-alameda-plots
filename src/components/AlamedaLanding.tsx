@@ -114,6 +114,7 @@ export default function AlamedaLanding() {
   const [fPhone, setFPhone] = useState('');
   const [fMode, setFMode] = useState('Cost Sheet & Price Breakup');
   const [fErrPhone, setFErrPhone] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT_TEXT)}`;
 
@@ -346,8 +347,43 @@ export default function AlamedaLanding() {
     }
   }, []);
 
-  const submitModal = (e: React.FormEvent) => {
+  const dispatchLead = async (payload: {
+    topic: string;
+    name: string;
+    phone: string;
+    nextStep?: string;
+    formSource: string;
+  }) => {
+    const campaign = getCampaignParams();
+    const leadData = {
+      ...payload,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://alamedaplotsbydlf.in',
+      ...campaign,
+    };
+
+    try {
+      sessionStorage.setItem('alamedaLead', JSON.stringify(leadData));
+    } catch {}
+
+    setSubmitting(true);
+    try {
+      await Promise.race([
+        fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(leadData),
+          keepalive: true,
+        }),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ]);
+    } catch {}
+    setSubmitting(false);
+    router.push('/thank-you');
+  };
+
+  const submitModal = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setMErrPhone('');
     const phoneTrim = mPhone.trim();
     if (!phoneTrim) {
@@ -358,22 +394,18 @@ export default function AlamedaLanding() {
       setMErrPhone('Enter a valid 10-digit Indian mobile number (starts with 6 to 9).');
       return;
     }
-    try {
-      sessionStorage.setItem(
-        'alamedaLead',
-        JSON.stringify({
-          topic: modalTopic,
-          name: mName.trim(),
-          phone: phoneTrim,
-          ...getCampaignParams(),
-        })
-      );
-    } catch {}
-    router.push('/thank-you');
+    await dispatchLead({
+      topic: modalTopic,
+      name: mName.trim(),
+      phone: phoneTrim,
+      nextStep: modalTopic,
+      formSource: 'Popup Lead Modal',
+    });
   };
 
-  const submitInline = (e: React.FormEvent) => {
+  const submitInline = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setFErrPhone('');
     const phoneTrim = fPhone.trim();
     if (!phoneTrim) {
@@ -384,18 +416,13 @@ export default function AlamedaLanding() {
       setFErrPhone('Enter a valid 10-digit Indian mobile number (starts with 6 to 9).');
       return;
     }
-    try {
-      sessionStorage.setItem(
-        'alamedaLead',
-        JSON.stringify({
-          topic: `${fMode} · 150 Sq. Yd. Freehold Plot`,
-          name: fName.trim(),
-          phone: phoneTrim,
-          ...getCampaignParams(),
-        })
-      );
-    } catch {}
-    router.push('/thank-you');
+    await dispatchLead({
+      topic: `${fMode} · 150 Sq. Yd. Freehold Plot`,
+      name: fName.trim(),
+      phone: phoneTrim,
+      nextStep: fMode,
+      formSource: 'Inline Inquiry Form',
+    });
   };
 
   const visibleLandmarks =
@@ -1037,8 +1064,13 @@ export default function AlamedaLanding() {
                 </div>
 
                 <div className="field full">
-                  <button type="submit" className="btn btn-dark" style={{ width: '100%' }}>
-                    Send Request
+                  <button
+                    type="submit"
+                    className="btn btn-dark"
+                    style={{ width: '100%' }}
+                    disabled={submitting}
+                  >
+                    {submitting ? 'Sending...' : 'Send Request'}
                   </button>
                   <div className="trust-note">
                     <LockIcon />
@@ -1180,8 +1212,13 @@ export default function AlamedaLanding() {
                 <span className="form-err">{mErrPhone}</span>
               </div>
 
-              <button type="submit" className="btn btn-dark" style={{ width: '100%' }}>
-                Submit Request
+              <button
+                type="submit"
+                className="btn btn-dark"
+                style={{ width: '100%' }}
+                disabled={submitting}
+              >
+                {submitting ? 'Submitting...' : 'Submit Request'}
               </button>
 
               <div className="trust-note">

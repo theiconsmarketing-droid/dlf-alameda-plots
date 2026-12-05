@@ -2,14 +2,18 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://aerial-deeppink-raven-38.hostingersite.com'),
+  metadataBase: new URL('https://alamedaplotsbydlf.in'),
+  alternates: {
+    canonical: '/',
+  },
   title: 'DLF Alameda Plots | 150 Sq. Yd. Ready Freehold Plots at just ₹3.90 Cr* in Sector 73, Gurugram',
   description:
-    'Own a ready-to-build 150 sq. yd. freehold plot at just ₹3.90 Cr* in DLF Alameda, Sector 73, SPR Road, Gurugram. Settled 114-acre gated township with immediate registry.',
+    'Own a ready-to-build 150 sq. yd. freehold plot at just ₹3.90 Cr* in DLF Alameda, Sector 73, Gurugram. Settled 114-acre gated township with immediate registry.',
   openGraph: {
+    url: 'https://alamedaplotsbydlf.in',
     title: 'DLF Alameda Plots | 150 Sq. Yd. Ready Freehold Plots at just ₹3.90 Cr*',
     description:
-      "Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* in DLF's 114-acre gated township on SPR Road, Sector 73, Gurugram.",
+      "Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* in DLF's 114-acre gated township in Sector 73, Gurugram.",
     type: 'website',
     images: ['/assets/hero-bg.jpg'],
   },
