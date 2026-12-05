@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/privacy-policy',
+  },
   title: 'Privacy Policy & Disclaimer | DLF Alameda Plots, Sector 73 Gurugram',
   description:
-    'Privacy Policy, data usage terms, and Channel Partner RERA disclosure for DLF Alameda Plots advisory in Sector 73, Gurugram.',
+    'Privacy Policy, data usage terms, and ICONS Channel Partner RERA disclosure (HRERA-PKL-REA-730-2021) for DLF Alameda Plots advisory in Sector 73, Gurugram.',
 };
 
 export default function PrivacyPolicyPage() {

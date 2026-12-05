@@ -8,13 +8,53 @@ export const metadata: Metadata = {
   },
   title: 'DLF Alameda Plots | 150 Sq. Yd. Ready Freehold Plots at just ₹3.90 Cr* in Sector 73, Gurugram',
   description:
-    'Own a ready-to-build 150 sq. yd. freehold plot at just ₹3.90 Cr* in DLF Alameda, Sector 73, Gurugram. Settled 114-acre gated township with immediate registry.',
+    'Own a ready-to-build 150 sq. yd. freehold plot at just ₹3.90 Cr* (₹2.60 Lakh / Sq. Yd.) in DLF Alameda, Sector 73, Gurugram. Settled 114-acre gated township with immediate registry.',
+  keywords: [
+    'DLF Alameda plots',
+    'DLF Alameda Sector 73 Gurugram',
+    '150 sq yd plot DLF Alameda',
+    'DLF Alameda 150 sq yd price',
+    'freehold residential plots Sector 73 Gurgaon',
+    'ready to build plots Gurugram SPR Road',
+    'DLF plots Gurugram',
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
+  icons: {
+    icon: '/assets/dlf-alameda-logo.png',
+    apple: '/assets/dlf-alameda-logo.png',
+  },
   openGraph: {
     url: 'https://alamedaplotsbydlf.in',
+    siteName: 'DLF Alameda 150 Sq. Yd. Plots - ICONS',
+    locale: 'en_IN',
     title: 'DLF Alameda Plots | 150 Sq. Yd. Ready Freehold Plots at just ₹3.90 Cr*',
     description:
-      "Ready-to-build 150 sq. yd. freehold plots at just ₹3.90 Cr* in DLF's 114-acre gated township in Sector 73, Gurugram.",
+      "Below market value exclusive offer: ready-to-build 150 sq. yd. freehold plots at ₹2.60 Lakh / Sq. Yd. (₹3.90 Cr*) in DLF's settled 114-acre township, Sector 73, Gurugram.",
     type: 'website',
+    images: [
+      {
+        url: '/assets/hero-bg.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'DLF Alameda Sector 73 Gurugram gated entrance avenue',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DLF Alameda Plots | 150 Sq. Yd. Freehold Plots at ₹3.90 Cr*',
+    description:
+      'Below market value exclusive offer on last 7 ready-to-build 150 sq. yd. plots in DLF Alameda, Sector 73, Gurugram.',
     images: ['/assets/hero-bg.jpg'],
   },
 };

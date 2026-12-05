@@ -218,8 +218,8 @@ export const LANDMARKS: LandmarkItem[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    q: 'What is included in ₹3.90 Cr*, and what extra charges apply?',
-    a: 'The ₹3.90 Cr* price reflects the indicative base plot consideration for select 150 sq. yd. freehold parcels. Stamp duty, registration fees, any corner or park-facing premium, and standard society dues are listed clearly in the cost sheet shared before you decide.',
+    q: 'What is included in ₹3.90 Cr*, and what is the per sq. yd. rate?',
+    a: 'The ₹3.90 Cr* price reflects the indicative base plot consideration for 150 sq. yd. ready-to-build freehold parcels at ₹2.60 Lakh / Sq. Yd. Statutory stamp duty, registration fees, and standard society dues are detailed transparently in the cost sheet before you decide.',
   },
   {
     q: 'Is the neighborhood settled, or is construction still active?',
