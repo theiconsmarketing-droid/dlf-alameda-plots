@@ -499,7 +499,7 @@ export default function AlamedaLanding() {
         <div className="hero-bg" aria-hidden="true" />
         <div className="hero-bottom">
           <div className="hero-left">
-            <div className="hero-offer-highlight">
+            <div className="hero-offer-highlight hero-offer-mobile">
               <span className="hero-offer-tag">Exclusive Offer</span>
               <p className="hero-below-market">Below Market Price</p>
             </div>
@@ -521,6 +521,10 @@ export default function AlamedaLanding() {
             </span>
           </div>
           <div className="hero-right">
+            <div className="hero-offer-highlight hero-offer-desktop">
+              <span className="hero-offer-tag">Exclusive Offer</span>
+              <p className="hero-below-market">Below Market Price</p>
+            </div>
             <ul className="hero-bullets">
               <li>Ready-to-build 150 sq. yd. freehold plots</li>
               <li>Just ₹3.90 Cr* (₹2.60 Lakh / Sq. Yd.)</li>
