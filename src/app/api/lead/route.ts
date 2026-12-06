@@ -74,6 +74,7 @@ async function getServiceAccountToken(email: string, privateKey: string): Promis
 
   const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
+    signal: AbortSignal.timeout(12000),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
@@ -90,6 +91,7 @@ async function getServiceAccountToken(email: string, privateKey: string): Promis
 async function sendToFormSubmit(row: Record<string, string>) {
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORMSUBMIT_TARGET)}`, {
     method: 'POST',
+    signal: AbortSignal.timeout(12000),
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
@@ -116,11 +118,9 @@ async function sendToFormSubmit(row: Record<string, string>) {
     }),
   });
 
-  const text = await res.text();
-  try {
-    return { status: res.status, data: JSON.parse(text) };
-  } catch {
-    return { status: res.status, raw: text.slice(0, 300) };
+  const result = await res.json();
+  if (!res.ok || ![true, 'true'].includes(result?.success) || /activat/i.test(result.message || '')) {
+    throw new Error('Email provider did not confirm acceptance');
   }
 }
 
@@ -149,6 +149,7 @@ async function sendToGoogleSheet(row: Record<string, string>) {
     const apiUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/Sheet1!A:M:append?valueInputOption=USER_ENTERED`;
     const res = await fetch(apiUrl, {
       method: 'POST',
+      signal: AbortSignal.timeout(12000),
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
@@ -166,15 +167,14 @@ async function sendToGoogleSheet(row: Record<string, string>) {
     process.env.GOOGLE_SHEETS_WEBHOOK_URL || DEFAULT_APPS_SCRIPT_WEBHOOK_URL;
   const res = await fetch(webhookUrl, {
     method: 'POST',
+    signal: AbortSignal.timeout(12000),
     redirect: 'follow',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(row),
   });
-  const text = await res.text();
-  if (!res.ok) {
-    throw new Error(`Apps Script webhook failed (${res.status}): ${text.slice(0, 200)}`);
+  if (!res.ok || (await res.json())?.ok !== true) {
+    throw new Error('Sheet webhook did not confirm the append');
   }
-  return { mode: 'webhook', status: res.status, response: text.slice(0, 200) };
 }
 
 export async function POST(req: Request) {
@@ -214,15 +214,17 @@ export async function POST(req: Request) {
     sendToGoogleSheet(row),
   ]);
 
-  return NextResponse.json({
-    ok: true,
-    mail:
-      mailResult.status === 'fulfilled'
-        ? { delivered: true, ...mailResult.value }
-        : { delivered: false, error: String(mailResult.reason) },
-    sheet:
-      sheetResult.status === 'fulfilled'
-        ? { ok: true, ...sheetResult.value }
-        : { ok: false, error: String(sheetResult.reason) },
+  if (mailResult.status === 'rejected' && sheetResult.status === 'rejected') {
+    return NextResponse.json({ ok: false, error: 'Could not confirm delivery' }, { status: 502 });
+  }
+
+  const response = NextResponse.json({ ok: true });
+  response.cookies.set('alameda_confirmation', crypto.randomUUID(), {
+    httpOnly: true,
+    secure: new URL(req.url).protocol === 'https:' || process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/thank-you',
+    maxAge: 120,
   });
+  return response;
 }

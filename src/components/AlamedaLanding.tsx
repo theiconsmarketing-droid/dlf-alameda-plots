@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   ACTUAL_PLOT_PHOTOS,
   CALL_TEL,
@@ -81,7 +80,7 @@ const LockIcon = () => (
 );
 
 export default function AlamedaLanding() {
-  const router = useRouter();
+  const sendingLead = useRef(false);
   const scrollBarRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLElement>(null);
   const mapElRef = useRef<HTMLDivElement>(null);
@@ -115,6 +114,17 @@ export default function AlamedaLanding() {
   const [fMode, setFMode] = useState('Cost Sheet & Price Breakup');
   const [fErrPhone, setFErrPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const resetOnRestore = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        sendingLead.current = false;
+        setSubmitting(false);
+      }
+    };
+    window.addEventListener('pageshow', resetOnRestore);
+    return () => window.removeEventListener('pageshow', resetOnRestore);
+  }, []);
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT_TEXT)}`;
 
@@ -354,6 +364,8 @@ export default function AlamedaLanding() {
     nextStep?: string;
     formSource: string;
   }) => {
+    if (sendingLead.current) return;
+    sendingLead.current = true;
     const campaign = getCampaignParams();
     const leadData = {
       ...payload,
@@ -361,24 +373,28 @@ export default function AlamedaLanding() {
       ...campaign,
     };
 
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadData),
+      });
+      if (!response.ok || (await response.json())?.ok !== true) {
+        throw new Error('Unconfirmed lead');
+      }
+    } catch {
+      const setError = payload.formSource === 'Popup Lead Modal' ? setMErrPhone : setFErrPhone;
+      setError('We could not confirm your request. Please try again or contact us on WhatsApp.');
+      sendingLead.current = false;
+      setSubmitting(false);
+      return;
+    }
     try {
       sessionStorage.setItem('alamedaLead', JSON.stringify(leadData));
     } catch {}
-
-    setSubmitting(true);
-    try {
-      await Promise.race([
-        fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(leadData),
-          keepalive: true,
-        }),
-        new Promise((resolve) => setTimeout(resolve, 3000)),
-      ]);
-    } catch {}
-    setSubmitting(false);
-    router.push('/thank-you');
+    // A document navigation lets the server consume the one-time confirmation cookie.
+    window.location.assign('/thank-you');
   };
 
   const submitModal = async (e: React.FormEvent) => {
