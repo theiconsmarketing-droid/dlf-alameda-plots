@@ -2,8 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import AdMeasurementConsent from '@/components/AdMeasurementConsent';
-import { ADS_MATCH_STORAGE_KEY, trackContact } from '@/lib/measurement';
+import { trackContact, trackModalOpen, type EnquiryOffer } from '@/lib/measurement';
 import {
   ACTUAL_PLOT_PHOTOS,
   CALL_TEL,
@@ -81,6 +80,14 @@ const LockIcon = () => (
   </svg>
 );
 
+const PhoneIcon = ({ size = 15 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const DISPLAY_PHONE = '+91 98736 44525';
+
 export default function AlamedaLanding() {
   const sendingLead = useRef(false);
   const scrollBarRef = useRef<HTMLDivElement>(null);
@@ -130,7 +137,8 @@ export default function AlamedaLanding() {
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT_TEXT)}`;
 
-  const openLeadModal = (topic: string, spec?: string) => {
+  const openLeadModal = (offer: EnquiryOffer, topic: string, spec?: string) => {
+    if (!modalOpen) trackModalOpen(offer);
     setModalTopic(topic || 'Request Cost Sheet');
     setModalSpec(spec || '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*');
     setMErrPhone('');
@@ -365,7 +373,6 @@ export default function AlamedaLanding() {
     phone: string;
     nextStep?: string;
     formSource: string;
-    adsMeasurementConsent: boolean;
   }) => {
     if (sendingLead.current) return;
     sendingLead.current = true;
@@ -377,7 +384,6 @@ export default function AlamedaLanding() {
     };
 
     setSubmitting(true);
-    let adsPhoneHash: unknown;
     try {
       const response = await fetch('/api/lead', {
         method: 'POST',
@@ -388,7 +394,6 @@ export default function AlamedaLanding() {
       if (!response.ok || result?.ok !== true) {
         throw new Error('Unconfirmed lead');
       }
-      adsPhoneHash = result.adsPhoneHash;
     } catch {
       const setError = payload.formSource === 'Popup Lead Modal' ? setMErrPhone : setFErrPhone;
       setError('We could not confirm your request. Please try again or contact us on WhatsApp.');
@@ -397,8 +402,6 @@ export default function AlamedaLanding() {
       return;
     }
     try {
-      sessionStorage.removeItem(ADS_MATCH_STORAGE_KEY);
-      if (typeof adsPhoneHash === 'string') sessionStorage.setItem(ADS_MATCH_STORAGE_KEY, adsPhoneHash);
       sessionStorage.setItem('alamedaLead', JSON.stringify({ name: payload.name, phone: payload.phone, topic: payload.topic }));
     } catch {}
     // A document navigation lets the server consume the one-time confirmation cookie.
@@ -424,7 +427,6 @@ export default function AlamedaLanding() {
       phone: phoneTrim,
       nextStep: modalTopic,
       formSource: 'Popup Lead Modal',
-      adsMeasurementConsent: new FormData(e.currentTarget).has('adsMeasurementConsent'),
     });
   };
 
@@ -447,7 +449,6 @@ export default function AlamedaLanding() {
       phone: phoneTrim,
       nextStep: fMode,
       formSource: 'Inline Inquiry Form',
-      adsMeasurementConsent: new FormData(e.currentTarget).has('adsMeasurementConsent'),
     });
   };
 
@@ -471,10 +472,18 @@ export default function AlamedaLanding() {
             <li><a href="#location">Location</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
+          <a
+            className="nav-phone"
+            href={`tel:${CALL_TEL}`}
+            onClick={() => trackContact({ event: 'click_phone', contact_placement: 'header_nav' })}
+          >
+            <PhoneIcon size={14} />
+            <span>{DISPLAY_PHONE}</span>
+          </a>
           <button
             type="button"
             className="nav-cta"
-            onClick={() => openLeadModal('Request Cost Sheet')}
+            onClick={() => openLeadModal('cost_sheet', 'Request Cost Sheet')}
           >
             Cost Sheet
           </button>
@@ -536,14 +545,27 @@ export default function AlamedaLanding() {
               ))}
             </ul>
           </div>
-          <button
-            type="button"
-            className="btn btn-dark"
-            style={{ width: '100%' }}
-            onClick={() => openLeadModal('Request Cost Sheet')}
-          >
-            Request Cost Sheet
-          </button>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <a
+              className="btn btn-outline drawer-phone-link"
+              href={`tel:${CALL_TEL}`}
+              onClick={() => {
+                trackContact({ event: 'click_phone', contact_placement: 'mobile_drawer' });
+                setDrawerOpen(false);
+              }}
+            >
+              <PhoneIcon size={16} />
+              <span>{DISPLAY_PHONE}</span>
+            </a>
+            <button
+              type="button"
+              className="btn btn-dark"
+              style={{ width: '100%' }}
+              onClick={() => openLeadModal('cost_sheet', 'Request Cost Sheet')}
+            >
+              Request Cost Sheet
+            </button>
+          </div>
         </div>
       </div>
 
@@ -606,14 +628,14 @@ export default function AlamedaLanding() {
               <button
                 type="button"
                 className="btn btn-light"
-                onClick={() => openLeadModal('Request Cost Sheet')}
+                onClick={() => openLeadModal('cost_sheet', 'Request Cost Sheet')}
               >
                 Request Cost Sheet
               </button>
               <button
                 type="button"
                 className="btn btn-outline-light"
-                onClick={() => openLeadModal('Book a Private Site Visit')}
+                onClick={() => openLeadModal('site_visit', 'Book a Private Site Visit')}
               >
                 Book Site Visit
               </button>
@@ -765,7 +787,7 @@ export default function AlamedaLanding() {
                   type="button"
                   className="btn btn-dark"
                   onClick={() =>
-                    openLeadModal('150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
+                    openLeadModal('cost_sheet', '150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
                   }
                 >
                   Request 150 Sq. Yd. Cost Sheet
@@ -838,7 +860,7 @@ export default function AlamedaLanding() {
                   type="button"
                   className="btn btn-dark"
                   onClick={() =>
-                    openLeadModal('150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
+                    openLeadModal('cost_sheet', '150 Sq. Yd. Cost Sheet', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
                   }
                 >
                   Get 150 Sq. Yd. Cost Sheet
@@ -847,7 +869,7 @@ export default function AlamedaLanding() {
                   type="button"
                   className="btn btn-outline"
                   onClick={() =>
-                    openLeadModal('Book 150 Sq. Yd. Site Visit', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
+                    openLeadModal('site_visit', 'Book 150 Sq. Yd. Site Visit', '150 Sq. Yd. Freehold Plot · ₹ 3.90 Cr*')
                   }
                 >
                   Book Site Visit
@@ -908,7 +930,7 @@ export default function AlamedaLanding() {
                   className="btn btn-light"
                   style={{ width: '100%' }}
                   onClick={() =>
-                    openLeadModal('Lock Exclusive ₹3.90 Cr* Deal', '₹2.60 Lakh / Sq. Yd. · 150 Sq. Yd.')
+                    openLeadModal('price_enquiry', 'Lock Exclusive ₹3.90 Cr* Deal', '₹2.60 Lakh / Sq. Yd. · 150 Sq. Yd.')
                   }
                 >
                   Lock Below-Market Price
@@ -1042,6 +1064,14 @@ export default function AlamedaLanding() {
                   <li>Availability across the last 7 ready-to-build 150 sq. yd. plots</li>
                   <li>Guided visit through completed avenues and Plot 1 to 4 frontage</li>
                 </ul>
+                <a
+                  className="inquire-phone-link"
+                  href={`tel:${CALL_TEL}`}
+                  onClick={() => trackContact({ event: 'click_phone', contact_placement: 'inquire' })}
+                >
+                  <PhoneIcon size={16} />
+                  <span>Direct Call: {DISPLAY_PHONE}</span>
+                </a>
               </div>
 
               <form className="lead-form" onSubmit={submitInline} noValidate>
@@ -1090,7 +1120,6 @@ export default function AlamedaLanding() {
                 </div>
 
                 <div className="field full">
-                  <AdMeasurementConsent />
                   <button
                     type="submit"
                     className="btn btn-dark"
@@ -1128,7 +1157,17 @@ export default function AlamedaLanding() {
           </div>
           <div className="footer-meta">
             <img className="footer-logo" src="/assets/dlf-alameda-logo.png" alt="DLF Alameda" />
-            <span>Freehold Plotted Colony · 150 Sq. Yd. At Just ₹3.90 Cr*</span>
+            <div className="footer-meta-right">
+              <span>Freehold Plotted Colony · 150 Sq. Yd. At Just ₹3.90 Cr*</span>
+              <a
+                className="footer-phone-link"
+                href={`tel:${CALL_TEL}`}
+                onClick={() => trackContact({ event: 'click_phone', contact_placement: 'footer' })}
+              >
+                <PhoneIcon size={14} />
+                <span>{DISPLAY_PHONE}</span>
+              </a>
+            </div>
           </div>
           <div className="footer-rera">
             <strong>Channel Partner Disclaimer &amp; RERA Disclosure:</strong> This website is operated by <strong>ICONS</strong>, an authorized real estate channel partner (Agent RERA Registration No.: <strong>HRERA-PKL-REA-730-2021</strong>, dated 24.12.2021, HRERA Panchkula), for information, price discovery, and site visit coordination in DLF Alameda, Sector 73, Gurugram. It is <strong>not</strong> the official website of DLF Limited. Project HRERA Reference Numbers: <strong>RC/REP/HARERA/GGM/491/223/2021/59</strong> (dated 21.09.2021) and <strong>GGM/632/364/2022/107</strong> (verifiable at{' '}
@@ -1166,10 +1205,8 @@ export default function AlamedaLanding() {
       {/* Mobile & Tablet Floating Bottom Strip: Call on Left, WhatsApp on Right */}
       <div className="mobile-sticky-bar" aria-label="Quick contact">
         <a className="sticky-cta call" onClick={() => trackContact({ event: 'click_phone', contact_placement: 'mobile_sticky' })} href={`tel:${CALL_TEL}`}>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <span>Call Now</span>
+          <PhoneIcon size={16} />
+          <span>{DISPLAY_PHONE}</span>
         </a>
         <a className="sticky-cta wa" onClick={() => trackContact({ event: 'click_whatsapp', contact_placement: 'mobile_sticky' })} href={waHref} target="_blank" rel="noopener noreferrer">
           <WhatsAppBubbleIcon size={19} />
@@ -1240,7 +1277,6 @@ export default function AlamedaLanding() {
                 <span className="form-err">{mErrPhone}</span>
               </div>
 
-              <AdMeasurementConsent />
               <button
                 type="submit"
                 className="btn btn-dark"
@@ -1303,9 +1339,6 @@ export default function AlamedaLanding() {
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
             <strong>Confidentiality:</strong> We collect only the contact details you submit so our advisory desk can share the requested cost sheet and arrange a site visit. Your number is never sold to unrelated third parties.
-          </p>
-          <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
-            <strong>Ad measurement:</strong> If you opt in when submitting an enquiry, we share a hashed version of your mobile number with Google Ads to measure which ads led to your enquiry.
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
             <strong>Representative Visuals:</strong> Architectural visuals on this page are representative depictions for illustration. Buyers are advised to visit Sector 73 and verify title deeds before booking.

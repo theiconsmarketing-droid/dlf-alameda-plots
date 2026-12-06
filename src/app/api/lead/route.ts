@@ -9,7 +9,6 @@ const DEFAULT_APPS_SCRIPT_WEBHOOK_URL =
   'https://script.google.com/macros/s/AKfycbyhJLYh2xwHg9Dl7P0MpojRm0r0selMwSQ9VQVX2ROZ-u32DzpJfP-R3tyImHC7CWB2Fw/exec';
 
 interface LeadPayload {
-  adsMeasurementConsent?: boolean;
   name?: string;
   phone?: string;
   topic?: string;
@@ -220,12 +219,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'Could not confirm delivery' }, { status: 502 });
   }
 
-  const response = NextResponse.json({
-    ok: true,
-    adsPhoneHash: body.adsMeasurementConsent === true
-      ? crypto.createHash('sha256').update(normalizedPhone).digest('hex')
-      : undefined,
-  }, { headers: { 'Cache-Control': 'private, no-store' } });
+  const response = NextResponse.json(
+    { ok: true },
+    { headers: { 'Cache-Control': 'private, no-store' } }
+  );
   response.cookies.set('alameda_confirmation', crypto.randomUUID(), {
     httpOnly: true,
     secure: new URL(req.url).protocol === 'https:' || process.env.NODE_ENV === 'production',

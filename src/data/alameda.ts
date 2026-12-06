@@ -115,7 +115,7 @@ export const ACTUAL_PLOT_PHOTOS: (GalleryItem & { plotNo: number })[] = [
     src: '/assets/plot-actual-01.jpg',
     title: 'Plot 1 · 150 Sq. Yd. Frontage',
     sub: 'Demarcated Plot 1 facing wide internal road and footpath',
-    desc: 'Actual cleaned view of Plot 1 (150 sq. yd.) showing the paved road, grey interlock footpath, boundary wall, and surrounding residences.',
+    desc: 'Cleaned on-site view of Plot 1 (150 sq. yd.) showing the paved road, grey interlock footpath, boundary wall, and lush green canopy backdrop.',
     alt: 'Plot 1 actual cleaned view of 150 sq. yd. plot in Sector 73',
   },
   {
@@ -123,7 +123,7 @@ export const ACTUAL_PLOT_PHOTOS: (GalleryItem & { plotNo: number })[] = [
     src: '/assets/plot-actual-02.jpg',
     title: 'Plot 2 · 150 Sq. Yd. Street Span',
     sub: 'Plot 2 along wide asphalt avenue with streetlights and curbs',
-    desc: 'Actual cleaned diagonal view highlighting Plot 2 (150 sq. yd.), the paved internal road, yellow-and-black curb, street lighting, and neighboring homes.',
+    desc: 'Cleaned diagonal view highlighting Plot 2 (150 sq. yd.), the paved internal road, yellow-and-black curb, street lighting, and green tree canopy.',
     alt: 'Plot 2 actual cleaned street view of 150 sq. yd. plot',
   },
   {
@@ -139,7 +139,7 @@ export const ACTUAL_PLOT_PHOTOS: (GalleryItem & { plotNo: number })[] = [
     src: '/assets/plot-actual-04.jpg',
     title: 'Plot 4 · 150 Sq. Yd. End Parcel',
     sub: 'Plot 4 frontage with clear boundary and paved avenue access',
-    desc: 'Actual cleaned wide view covering Plot 4 (150 sq. yd.), paved interlock footpath, and established surrounding neighborhood.',
+    desc: 'Cleaned wide view covering Plot 4 (150 sq. yd.), seamless paved interlock footpath, boundary wall, and mature green township greenery.',
     alt: 'Plot 4 actual cleaned wide view of 150 sq. yd. plot',
   },
 ];

@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <p style={{ color: 'var(--ink-soft)' }}>
-          We use Google Analytics to measure site usage and Google Ads to measure enquiries attributed to our ads. If you opt in on the enquiry form, we share a hashed version of your mobile number with Google Ads for ad measurement. You can submit an enquiry with this option unchecked.
+          We use Google Analytics to measure site usage and Google Ads to measure enquiries attributed to our ads.
         </p>
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>3. Data Protection &amp; No Spam Policy</h2>
