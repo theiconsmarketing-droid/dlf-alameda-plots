@@ -7,6 +7,8 @@ const SPREADSHEET_ID =
   process.env.GOOGLE_SHEETS_ID || '1dHUn884__C-k1mKZI59u0wxL4u5R4jGWx1kWIu5daXM';
 const DEFAULT_APPS_SCRIPT_WEBHOOK_URL =
   'https://script.google.com/macros/s/AKfycbyhJLYh2xwHg9Dl7P0MpojRm0r0selMwSQ9VQVX2ROZ-u32DzpJfP-R3tyImHC7CWB2Fw/exec';
+const DEFAULT_N8N_WEBHOOK_URL =
+  'https://leo1.app.n8n.cloud/webhook/dlf-alameda-new-lead';
 
 interface LeadPayload {
   name?: string;
@@ -177,6 +179,20 @@ async function sendToGoogleSheet(row: Record<string, string>) {
   }
 }
 
+async function sendToN8nWebhook(row: Record<string, string>) {
+  const n8nWebhookUrl = process.env.N8N_LEAD_WEBHOOK_URL || DEFAULT_N8N_WEBHOOK_URL;
+  if (!n8nWebhookUrl) return;
+  const res = await fetch(n8nWebhookUrl, {
+    method: 'POST',
+    signal: AbortSignal.timeout(12000),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) {
+    throw new Error(`n8n webhook failed (${res.status})`);
+  }
+}
+
 export async function POST(req: Request) {
   let body: LeadPayload;
   try {
@@ -211,17 +227,21 @@ export async function POST(req: Request) {
   };
 
   // Flush HTTP 200 immediately so /thank-you opens without waiting 2-5s for
-  // upstream mail and Google Apps Script roundtrips, while completing both on Node.js.
+  // upstream mail, Google Sheet, and n8n WhatsApp alert roundtrips, while completing all on Node.js.
   after(async () => {
-    const [mailResult, sheetResult] = await Promise.allSettled([
+    const [mailResult, sheetResult, n8nResult] = await Promise.allSettled([
       sendToFormSubmit(row),
       sendToGoogleSheet(row),
+      sendToN8nWebhook(row),
     ]);
     if (mailResult.status === 'rejected') {
       console.error('[lead] FormSubmit error:', mailResult.reason);
     }
     if (sheetResult.status === 'rejected') {
       console.error('[lead] Google Sheet error:', sheetResult.reason);
+    }
+    if (n8nResult.status === 'rejected') {
+      console.error('[lead] n8n webhook error:', n8nResult.reason);
     }
   });
 
