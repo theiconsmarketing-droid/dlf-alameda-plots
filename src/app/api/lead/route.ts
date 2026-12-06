@@ -9,6 +9,7 @@ const DEFAULT_APPS_SCRIPT_WEBHOOK_URL =
   'https://script.google.com/macros/s/AKfycbyhJLYh2xwHg9Dl7P0MpojRm0r0selMwSQ9VQVX2ROZ-u32DzpJfP-R3tyImHC7CWB2Fw/exec';
 
 interface LeadPayload {
+  adsMeasurementConsent?: boolean;
   name?: string;
   phone?: string;
   topic?: string;
@@ -23,7 +24,7 @@ interface LeadPayload {
   utm_content?: string;
 }
 
-function isValidIndianPhone(raw: string): boolean {
+function normalizeIndianPhone(raw: string): string | undefined {
   const digits = raw.replace(/\D/g, '');
   const core =
     digits.length === 12 && digits.startsWith('91')
@@ -31,7 +32,7 @@ function isValidIndianPhone(raw: string): boolean {
       : digits.length === 11 && digits.startsWith('0')
         ? digits.slice(1)
         : digits;
-  return core.length === 10 && /^[6-9]\d{9}$/.test(core) && !/^(\d)\1{9}$/.test(core);
+  if (/^[6-9]\d{9}$/.test(core) && !/^(\d)\1{9}$/.test(core)) return `+91${core}`;
 }
 
 function formatIstTimestamp(): string {
@@ -185,8 +186,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 });
   }
 
-  const phone = (body.phone || '').trim();
-  if (!isValidIndianPhone(phone)) {
+  const phone = typeof body?.phone === 'string' ? body.phone.trim() : '';
+  const normalizedPhone = normalizeIndianPhone(phone);
+  if (!normalizedPhone) {
     return NextResponse.json(
       { ok: false, error: 'Valid 10-digit Indian mobile number is required' },
       { status: 400 }
@@ -218,7 +220,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'Could not confirm delivery' }, { status: 502 });
   }
 
-  const response = NextResponse.json({ ok: true });
+  const response = NextResponse.json({
+    ok: true,
+    adsPhoneHash: body.adsMeasurementConsent === true
+      ? crypto.createHash('sha256').update(normalizedPhone).digest('hex')
+      : undefined,
+  }, { headers: { 'Cache-Control': 'private, no-store' } });
   response.cookies.set('alameda_confirmation', crypto.randomUUID(), {
     httpOnly: true,
     secure: new URL(req.url).protocol === 'https:' || process.env.NODE_ENV === 'production',

@@ -87,7 +87,11 @@ export default function PrivacyPolicyPage() {
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>2. How We Use Your Information</h2>
         <p style={{ color: 'var(--ink-soft)' }}>
-          Your contact details are used solely to share the requested DLF Alameda cost sheet, block-wise availability, and coordinate your private on-site walkthrough in Sector 73, Gurugram, via phone call or WhatsApp.
+          Our advisory desk uses your contact details to share the requested DLF Alameda cost sheet, block-wise availability, and coordinate your private on-site walkthrough in Sector 73, Gurugram, via phone call or WhatsApp.
+        </p>
+
+        <p style={{ color: 'var(--ink-soft)' }}>
+          We use Google Analytics to measure site usage and Google Ads to measure enquiries attributed to our ads. If you opt in on the enquiry form, we share a hashed version of your mobile number with Google Ads for ad measurement. You can submit an enquiry with this option unchecked.
         </p>
 
         <h2 style={{ margin: '24px 0 8px', fontSize: '18px', fontWeight: 600 }}>3. Data Protection &amp; No Spam Policy</h2>

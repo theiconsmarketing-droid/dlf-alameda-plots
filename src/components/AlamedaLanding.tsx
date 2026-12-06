@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import AdMeasurementConsent from '@/components/AdMeasurementConsent';
+import { ADS_MATCH_STORAGE_KEY, trackContact } from '@/lib/measurement';
 import {
   ACTUAL_PLOT_PHOTOS,
   CALL_TEL,
@@ -363,6 +365,7 @@ export default function AlamedaLanding() {
     phone: string;
     nextStep?: string;
     formSource: string;
+    adsMeasurementConsent: boolean;
   }) => {
     if (sendingLead.current) return;
     sendingLead.current = true;
@@ -374,15 +377,18 @@ export default function AlamedaLanding() {
     };
 
     setSubmitting(true);
+    let adsPhoneHash: unknown;
     try {
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(leadData),
       });
-      if (!response.ok || (await response.json())?.ok !== true) {
+      const result = await response.json();
+      if (!response.ok || result?.ok !== true) {
         throw new Error('Unconfirmed lead');
       }
+      adsPhoneHash = result.adsPhoneHash;
     } catch {
       const setError = payload.formSource === 'Popup Lead Modal' ? setMErrPhone : setFErrPhone;
       setError('We could not confirm your request. Please try again or contact us on WhatsApp.');
@@ -391,13 +397,15 @@ export default function AlamedaLanding() {
       return;
     }
     try {
-      sessionStorage.setItem('alamedaLead', JSON.stringify(leadData));
+      sessionStorage.removeItem(ADS_MATCH_STORAGE_KEY);
+      if (typeof adsPhoneHash === 'string') sessionStorage.setItem(ADS_MATCH_STORAGE_KEY, adsPhoneHash);
+      sessionStorage.setItem('alamedaLead', JSON.stringify({ name: payload.name, phone: payload.phone, topic: payload.topic }));
     } catch {}
     // A document navigation lets the server consume the one-time confirmation cookie.
     window.location.assign('/thank-you');
   };
 
-  const submitModal = async (e: React.FormEvent) => {
+  const submitModal = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting) return;
     setMErrPhone('');
@@ -416,10 +424,11 @@ export default function AlamedaLanding() {
       phone: phoneTrim,
       nextStep: modalTopic,
       formSource: 'Popup Lead Modal',
+      adsMeasurementConsent: new FormData(e.currentTarget).has('adsMeasurementConsent'),
     });
   };
 
-  const submitInline = async (e: React.FormEvent) => {
+  const submitInline = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting) return;
     setFErrPhone('');
@@ -438,6 +447,7 @@ export default function AlamedaLanding() {
       phone: phoneTrim,
       nextStep: fMode,
       formSource: 'Inline Inquiry Form',
+      adsMeasurementConsent: new FormData(e.currentTarget).has('adsMeasurementConsent'),
     });
   };
 
@@ -1080,6 +1090,7 @@ export default function AlamedaLanding() {
                 </div>
 
                 <div className="field full">
+                  <AdMeasurementConsent />
                   <button
                     type="submit"
                     className="btn btn-dark"
@@ -1146,6 +1157,7 @@ export default function AlamedaLanding() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
+        onClick={() => trackContact({ event: 'click_whatsapp', contact_placement: 'desktop_floating' })}
       >
         <WhatsAppBubbleIcon size={20} />
         <span>Chat on WhatsApp</span>
@@ -1153,13 +1165,13 @@ export default function AlamedaLanding() {
 
       {/* Mobile & Tablet Floating Bottom Strip: Call on Left, WhatsApp on Right */}
       <div className="mobile-sticky-bar" aria-label="Quick contact">
-        <a className="sticky-cta call" href={`tel:${CALL_TEL}`}>
+        <a className="sticky-cta call" onClick={() => trackContact({ event: 'click_phone', contact_placement: 'mobile_sticky' })} href={`tel:${CALL_TEL}`}>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
           <span>Call Now</span>
         </a>
-        <a className="sticky-cta wa" href={waHref} target="_blank" rel="noopener noreferrer">
+        <a className="sticky-cta wa" onClick={() => trackContact({ event: 'click_whatsapp', contact_placement: 'mobile_sticky' })} href={waHref} target="_blank" rel="noopener noreferrer">
           <WhatsAppBubbleIcon size={19} />
           <span>WhatsApp</span>
         </a>
@@ -1228,6 +1240,7 @@ export default function AlamedaLanding() {
                 <span className="form-err">{mErrPhone}</span>
               </div>
 
+              <AdMeasurementConsent />
               <button
                 type="submit"
                 className="btn btn-dark"
@@ -1290,6 +1303,9 @@ export default function AlamedaLanding() {
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
             <strong>Confidentiality:</strong> We collect only the contact details you submit so our advisory desk can share the requested cost sheet and arrange a site visit. Your number is never sold to unrelated third parties.
+          </p>
+          <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
+            <strong>Ad measurement:</strong> If you opt in when submitting an enquiry, we share a hashed version of your mobile number with Google Ads to measure which ads led to your enquiry.
           </p>
           <p style={{ fontSize: '14px', color: 'var(--ink-soft)' }}>
             <strong>Representative Visuals:</strong> Architectural visuals on this page are representative depictions for illustration. Buyers are advised to visit Sector 73 and verify title deeds before booking.
