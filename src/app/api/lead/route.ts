@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://alamedaplotsbydlf.in';
 const FORMSUBMIT_TARGET = process.env.FORMSUBMIT_TARGET || 'theiconsmarketing@gmail.com';
@@ -210,14 +210,20 @@ export async function POST(req: Request) {
     utm_content: (body.utm_content || '').trim(),
   };
 
-  const [mailResult, sheetResult] = await Promise.allSettled([
-    sendToFormSubmit(row),
-    sendToGoogleSheet(row),
-  ]);
-
-  if (mailResult.status === 'rejected' && sheetResult.status === 'rejected') {
-    return NextResponse.json({ ok: false, error: 'Could not confirm delivery' }, { status: 502 });
-  }
+  // Flush HTTP 200 immediately so /thank-you opens without waiting 2-5s for
+  // upstream mail and Google Apps Script roundtrips, while completing both on Node.js.
+  after(async () => {
+    const [mailResult, sheetResult] = await Promise.allSettled([
+      sendToFormSubmit(row),
+      sendToGoogleSheet(row),
+    ]);
+    if (mailResult.status === 'rejected') {
+      console.error('[lead] FormSubmit error:', mailResult.reason);
+    }
+    if (sheetResult.status === 'rejected') {
+      console.error('[lead] Google Sheet error:', sheetResult.reason);
+    }
+  });
 
   const response = NextResponse.json(
     { ok: true },
