@@ -1,17 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-// Google Ads counts visits to /thank-you. Only expose that URL on the first
-// navigation after an accepted submission. Refreshes use the same receipt UI.
+const CANONICAL_HOST = 'alamedaplotsbydlf.in';
+
 export function middleware(request: NextRequest) {
-  const hasReceipt = request.nextUrl.pathname === '/thank-you' && request.cookies.has('alameda_confirmation');
-  const response = hasReceipt
-    ? NextResponse.next()
-    : NextResponse.redirect(new URL('/request-received', request.url));
-  if (hasReceipt) {
-    response.cookies.set('alameda_confirmation', '', { path: '/thank-you', maxAge: 0 });
+  const rawHost = (
+    request.headers.get('x-forwarded-host') ||
+    request.headers.get('host') ||
+    request.nextUrl.hostname
+  )
+    .split(',')[0]
+    .trim()
+    .split(':')[0]
+    .toLowerCase();
+
+  if (rawHost === `www.${CANONICAL_HOST}`) {
+    const target = request.nextUrl.clone();
+    target.protocol = 'https:';
+    target.host = CANONICAL_HOST;
+    return NextResponse.redirect(target, 308);
   }
-  response.headers.set('Cache-Control', 'private, no-store');
-  return response;
+
+  // Google Ads counts visits to /thank-you. Only expose that URL on the first
+  // navigation after an accepted submission. Refreshes use the same receipt UI.
+  if (request.nextUrl.pathname.startsWith('/thank-you')) {
+    const hasReceipt =
+      request.nextUrl.pathname === '/thank-you' &&
+      request.cookies.has('alameda_confirmation');
+    const response = hasReceipt
+      ? NextResponse.next()
+      : NextResponse.redirect(new URL('/request-received', request.url));
+    if (hasReceipt) {
+      response.cookies.set('alameda_confirmation', '', { path: '/thank-you', maxAge: 0 });
+    }
+    response.headers.set('Cache-Control', 'private, no-store');
+    return response;
+  }
+
+  return NextResponse.next();
 }
 
-export const config = { matcher: '/(thank-you.*)' };
+export const config = {
+  matcher: [
+    '/((?!api/|_next/static|_next/image|assets/|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt).*)',
+  ],
+};
