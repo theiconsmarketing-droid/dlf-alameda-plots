@@ -14,9 +14,10 @@ export function middleware(request: NextRequest) {
     .toLowerCase();
 
   if (rawHost === `www.${CANONICAL_HOST}`) {
-    const target = request.nextUrl.clone();
-    target.protocol = 'https:';
-    target.host = CANONICAL_HOST;
+    const target = new URL(
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+      `https://${CANONICAL_HOST}`
+    );
     return NextResponse.redirect(target, 308);
   }
 
@@ -26,9 +27,11 @@ export function middleware(request: NextRequest) {
     const hasReceipt =
       request.nextUrl.pathname === '/thank-you' &&
       request.cookies.has('alameda_confirmation');
+    const fallbackOrigin =
+      rawHost === CANONICAL_HOST ? `https://${CANONICAL_HOST}` : request.url;
     const response = hasReceipt
       ? NextResponse.next()
-      : NextResponse.redirect(new URL('/request-received', request.url));
+      : NextResponse.redirect(new URL('/request-received', fallbackOrigin));
     if (hasReceipt) {
       response.cookies.set('alameda_confirmation', '', { path: '/thank-you', maxAge: 0 });
     }
